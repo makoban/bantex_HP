@@ -298,3 +298,28 @@ if (!reduceMotion.matches && finePointer.matches) {
     requestAnimationFrame(updateHeroParallax);
   }, { passive: true });
 }
+
+const youtubeImageDialog = document.querySelector('[data-youtube-image-dialog]');
+
+if (youtubeImageDialog && typeof youtubeImageDialog.showModal === 'function') {
+  const imageTitle = youtubeImageDialog.querySelector('h3');
+  const imagePreview = youtubeImageDialog.querySelector('[data-youtube-image-preview]');
+
+  document.querySelectorAll('[data-youtube-frame]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+
+      imageTitle.textContent = link.querySelector('b').textContent;
+      const image = link.querySelector('img').cloneNode();
+      image.loading = 'eager';
+      image.src = link.href;
+      imagePreview.replaceChildren(image);
+      youtubeImageDialog.showModal();
+    });
+  });
+
+  youtubeImageDialog.addEventListener('click', (event) => {
+    if (event.target === youtubeImageDialog) youtubeImageDialog.close();
+  });
+}

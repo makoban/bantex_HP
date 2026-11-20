@@ -858,3 +858,364 @@ footer > div { padding-top: 18px; display: flex; justify-content: space-between;
 }
 @media (prefers-reduced-motion: reduce) { .pickup-flyer img { transition: none; } .pickup-flyer:hover img { transform: none; } }
 
+
+.youtube-business {
+  --youtube-bg: #161310;
+  --youtube-panel: #221c17;
+  --youtube-text: #fff7e9;
+  --youtube-muted: #d5c6b5;
+  --youtube-accent: #ffb16e;
+  --youtube-rule: rgb(255 232 204 / 22%);
+  background: var(--youtube-bg);
+  color: var(--youtube-text);
+  border-block: 1px solid var(--youtube-rule);
+  padding-block: clamp(56px, 8vw, 124px);
+  scroll-margin-top: 70px;
+}
+.youtube-business__inner {
+  width: min(100%, 1320px);
+  margin-inline: auto;
+}
+.youtube-business__intro {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 72px);
+}
+.youtube-business__eyebrow {
+  width: fit-content;
+  margin-bottom: 24px;
+  border-left: 3px solid var(--youtube-accent);
+  padding: 7px 0 7px 12px;
+  color: var(--youtube-accent);
+  letter-spacing: .13em;
+}
+.youtube-business h2 {
+  font-size: clamp(31px, 4vw, 66px);
+  font-weight: 900;
+  line-height: 1.13;
+  letter-spacing: -.06em;
+  text-wrap: wrap;
+}
+.youtube-business h2 .phrase:first-child {
+  display: block;
+  margin-bottom: .12em;
+  color: var(--youtube-accent);
+}
+.youtube-business__lead {
+  max-width: 36em;
+  margin: 20px 0 26px;
+  color: var(--youtube-muted);
+}
+.youtube-business__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-block: 1px solid var(--youtube-rule);
+}
+.youtube-business__stats > div {
+  padding: 14px 8px 14px 0;
+}
+.youtube-business__stats > div + div {
+  border-left: 1px solid var(--youtube-rule);
+  padding-left: clamp(10px, 2vw, 24px);
+}
+.youtube-business__stats dt {
+  color: var(--youtube-accent);
+  font-size: clamp(11px, 1.1vw, 14px);
+  font-weight: 800;
+}
+.youtube-business__stats dd {
+  margin: 0;
+  line-height: 1.5;
+}
+.youtube-business__stat-value {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  font-size: clamp(11px, 1.2vw, 16px);
+  font-weight: 800;
+}
+.youtube-business__stat-value strong {
+  font-size: clamp(32px, 4.1vw, 64px);
+  line-height: 1.2;
+  letter-spacing: -.06em;
+  font-variant-numeric: tabular-nums;
+}
+.youtube-business__stat-detail,
+.youtube-business__fineprint {
+  color: var(--youtube-muted);
+  font-size: 11px;
+}
+.youtube-business__fineprint {
+  margin: 10px 0 0;
+}
+.youtube-business__channel {
+  border: 1px solid var(--youtube-rule);
+  background: var(--youtube-panel);
+}
+.youtube-business__hero-image {
+  width: 100%;
+  height: auto;
+}
+.youtube-business__channel-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(12px, 2vw, 24px);
+}
+.youtube-business__channel-bar p {
+  margin: 0 0 7px;
+  color: var(--youtube-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.youtube-business__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding: 8px clamp(10px, 1.6vw, 22px);
+  background: var(--youtube-accent);
+  color: var(--youtube-bg);
+  font-size: clamp(13px, 1.2vw, 16px);
+  font-weight: 900;
+}
+.youtube-business__button:hover {
+  background: var(--youtube-text);
+}
+.youtube-business__qr {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  flex: none;
+  color: var(--youtube-muted);
+  font-size: 10px;
+}
+.youtube-business__qr img {
+  width: clamp(70px, 6.5vw, 96px);
+  height: auto;
+  image-rendering: pixelated;
+}
+.youtube-business h3 {
+  font-size: clamp(23px, 3vw, 40px);
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -.035em;
+}
+.youtube-business__workflow,
+.youtube-business__making,
+.youtube-business__watch {
+  margin-top: clamp(44px, 6vw, 84px);
+}
+.youtube-business__steps,
+.youtube-business__frames {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+}
+.youtube-business__steps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--youtube-rule);
+  background: var(--youtube-rule);
+}
+.youtube-business__steps li {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  padding: clamp(13px, 2vw, 26px);
+  background: var(--youtube-panel);
+}
+.youtube-business__steps strong {
+  color: var(--youtube-accent);
+  font-size: clamp(14px, 1.4vw, 20px);
+}
+.youtube-business__steps span {
+  color: var(--youtube-muted);
+  font-size: clamp(12px, 1.2vw, 15px);
+}
+.youtube-business__making-lead {
+  margin: 8px 0 0;
+  color: var(--youtube-muted);
+}
+.youtube-business__frames {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.4vw, 20px);
+}
+.youtube-business__frame {
+  position: relative;
+  display: block;
+  height: 100%;
+  border: 1px solid var(--youtube-rule);
+  background: var(--youtube-panel);
+}
+.youtube-business__frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #100d0b;
+}
+.youtube-business__frame > span {
+  display: block;
+  padding: 7px clamp(5px, 1.2vw, 16px);
+  font-size: clamp(11px, 1.4vw, 17px);
+  line-height: 1.5;
+}
+.youtube-business__frame i {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  background: var(--youtube-bg);
+  color: var(--youtube-accent);
+  font-style: normal;
+}
+.youtube-business__making-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 10px;
+}
+.youtube-business__making-links p {
+  margin: 0;
+  color: var(--youtube-muted);
+  font-size: 12px;
+}
+.youtube-business__making-links a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.youtube-business__text-link,
+.youtube-business__watch-label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--youtube-accent);
+  font-size: 13px;
+  font-weight: 800;
+}
+.youtube-business__text-link {
+  min-height: 44px;
+}
+.youtube-business__episodes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 22px;
+}
+.youtube-business__episode {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(10px, 1.5vw, 22px);
+  padding: clamp(8px, 1.2vw, 16px);
+  border: 1px solid var(--youtube-rule);
+  background: var(--youtube-panel);
+}
+.youtube-business__episode:hover,
+.youtube-business__frame:hover {
+  border-color: var(--youtube-accent);
+}
+.youtube-business__episode img {
+  width: 100%;
+  height: auto;
+}
+.youtube-business__episode > span {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  line-height: 1.45;
+}
+.youtube-business__episode small {
+  color: var(--youtube-muted);
+  font-size: 11px;
+}
+.youtube-business__episode b {
+  font-size: clamp(13px, 1.45vw, 19px);
+}
+.youtube-business__dialog {
+  width: min(92vw, 1050px);
+  max-height: 90dvh;
+  margin: auto;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid var(--youtube-rule);
+  background: var(--youtube-panel);
+  color: var(--youtube-text);
+}
+.youtube-business__dialog::backdrop {
+  background: rgb(0 0 0 / 82%);
+}
+.youtube-business__dialog form {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.youtube-business__dialog h3 {
+  font-size: clamp(16px, 2.7vw, 26px);
+}
+.youtube-business__dialog button {
+  flex: 0 0 44px;
+  height: 44px;
+  border: 1px solid var(--youtube-rule);
+  background: var(--youtube-bg);
+  cursor: pointer;
+  font-size: 26px;
+  line-height: 1;
+}
+.youtube-business__dialog img {
+  width: 100%;
+  height: auto;
+  max-height: 72dvh;
+  object-fit: contain;
+}
+.field-copy .youtube-business__entry {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+}
+
+@media (max-width: 859px) {
+  .youtube-business__intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .youtube-business h2 {
+    font-size: clamp(31px, 6.7vw, 56px);
+  }
+  .youtube-business__stat-value strong {
+    font-size: clamp(32px, 8vw, 58px);
+  }
+  .youtube-business__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .youtube-business__lead {
+    font-size: 14px;
+    margin-block: 14px 20px;
+  }
+  .youtube-business__making-lead {
+    font-size: 14px;
+  }
+  .youtube-business__frames {
+    gap: 6px;
+  }
+  .youtube-business__episodes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
