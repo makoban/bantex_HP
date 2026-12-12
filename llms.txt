@@ -2,7 +2,7 @@
 
 > AI自動化、AI社員、小型デジタルサイネージ、パイプベンダーの企画・制作・導入を支援する総合クリエイティブカンパニー。
 
-Last updated: 2026-10-01
+Last updated: 2026-12-13
 Canonical site: https://bantex.jp/
 Official LLM summary source: https://bantex.jp/llms.txt
 
@@ -14,6 +14,7 @@ Official LLM summary source: https://bantex.jp/llms.txt
 
 - 公式サイト: https://bantex.jp/
 - AIサービス一覧（トップページ内）: https://bantex.jp/#services
+- [LINEで業務改善](https://bantex.jp/line.html) では、ココトモSNSのInstagram自動投稿と、導入相談受付中の領収書のExcel化・仕入れ予測・グループ議事録を、画面例と税込料金で紹介しています。
 - BoatSim 競艇AI分析シミュレーター: https://bantex.jp/boatsim.html
 - ガチャ導入サポート（小さく始めるガチャ売場・おまかせスタート全部込み18万円（税別）から）: https://gacha.bantex.jp/
 - サービス別SEOページ一覧: https://bantex.jp/seo/services/
