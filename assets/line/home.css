@@ -1,47 +1,36 @@
-/* The LINE overview links to four examples. Individual service listings stay intact. */
+/* Keep both home links independent of the existing service filters. */
 .field-copy .line-entry {display:flex;max-width:100%;width:fit-content;margin-top:6px;min-height:40px}
 .line-spotlight {
-  display:grid;
-  grid-template-columns:166px 1fr auto;
-  align-items:center;
-  gap:28px;
+  display:block;
+  max-width:1140px;
   margin:42px 0 0 calc(16.7% + 3vw);
-  padding:24px 34px;
-  color:#11251e;
+  color:#0d2722;
   background:#fff;
-  border-left:7px solid #00ad54;
+  border-radius:16px;
 }
-.line-spotlight>* {min-width:0}
-.line-spotlight img {width:100%;height:auto}
-.line-spotlight small {color:#007745;font-size:14px;font-weight:900}
-.line-spotlight h3 {font:900 30px/1.4 var(--body);margin:3px 0 8px}
-.line-spotlight p {margin:0;font-size:13px;font-weight:600}
-.line-spotlight b {font-size:14px;background:#008446;color:#fff;padding:14px 20px;white-space:nowrap}
-.line-spotlight b span {margin-left:10px}
-.line-spotlight:hover b {background:#035b37}
+.line-spotlight picture,.line-spotlight img {display:block;width:100%;height:auto}
+.spot-intro,.spot-more {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 28px}
+.spot-intro h3 {color:#006b35;font:900 21px/1.4 var(--body);white-space:nowrap}
+.spot-intro p {font-size:16px;font-weight:800;margin:0;text-align:center}
+.spot-intro p span {display:inline-block;white-space:nowrap}
+.spot-more {font-size:15px;font-weight:700}
+.spot-more b {background:#007a3d;border-radius:40px;padding:10px 24px;color:white;white-space:nowrap}
+.spot-more b span {margin-left:12px}
+.line-spotlight:hover b {background:#02532d}
 .line-spotlight+.library-controls {margin-top:32px}
-@media (max-width:1200px) {
+@media(max-width:1200px){
   .line-spotlight {margin-left:0}
-  .line-spotlight h3 {font-size:25px}
+  .spot-intro p {font-size:14px}
 }
-@media (max-width:960px) {
-  .line-spotlight {gap:18px;padding:22px}
-  .line-spotlight h3 {font-size:22px}
+@media(max-width:900px){
+  .spot-intro,.spot-more {padding:14px}
+  .spot-intro h3 {font-size:17px}
+  .spot-intro p,.spot-more {font-size:13px}
 }
-@media (max-width:820px) {
-  .line-spotlight {grid-template-columns:130px 1fr;gap:8px 22px}
-  .line-spotlight img {grid-row:1/3}
-  .line-spotlight b {grid-column:2;background:transparent;color:#007745;padding:0;width:fit-content}
-  .line-spotlight:hover b {background:transparent;text-decoration:underline}
-}
-@media (max-width:600px) {
-  .line-spotlight {grid-template-columns:min(30%,96px) 1fr;gap:8px 14px;border-left-width:4px;padding:16px 12px;margin-top:24px}
-  .line-spotlight h3 {font-size:18px;margin:2px 0}
-  .line-spotlight h3 span {display:block}
-  .line-spotlight small,.line-spotlight b {font-size:12px}
-  .line-spotlight p {display:none}
-}
-@media (max-width:359px) {
-  .line-spotlight h3 {font-size:16px}
-  .line-spotlight b span {margin-left:2px}
+@media(max-width:740px){
+  .line-spotlight {margin-top:24px}
+  .spot-intro,.spot-more {flex-direction:column;gap:6px;text-align:center}
+  .spot-intro p {max-width:280px;line-height:1.65}
+  .spot-more {font-size:12px}
+  .spot-more b {font-size:14px;padding:9px 20px}
 }
