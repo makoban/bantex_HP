@@ -24,6 +24,7 @@ BASE_URL = "https://bantex.jp/seo/services"
 PAGES = [
     {
         "slug": "ai-automation-nagoya",
+        "date_modified": "2026-12-13",
         "title": "AI自動化 名古屋 | 業務自動化・AI導入支援 | 株式会社バンテックス",
         "h1": "名古屋のAI自動化・業務自動化",
         "description": "名古屋でAI自動化・業務自動化を相談するなら株式会社バンテックス。問い合わせ対応、SNS投稿、フォーム営業、社内確認など、AIを実務に合わせて導入します。",
@@ -60,7 +61,8 @@ PAGES = [
             "名古屋・愛知で近くの会社に相談しながら進めたい会社",
         ],
         "links": [
-            ("AIサービス一覧", "https://bantex.jp/ai-services.html"),
+            ("AIサービス一覧", "https://bantex.jp/#services"),
+            ("LINEを使った4つの業務改善例", "https://bantex.jp/line.html"),
             ("AI社員 名古屋", "https://bantex.jp/seo/services/ai-staff-nagoya.html"),
             ("AI映像制作 名古屋", "https://bantex.jp/seo/services/ai-video-nagoya.html"),
             ("インスタ 自動投稿", "https://bantex.jp/seo/services/instagram-auto-posting.html"),
@@ -76,6 +78,7 @@ PAGES = [
     },
     {
         "slug": "ai-staff-nagoya",
+        "date_modified": "2026-12-13",
         "title": "AI社員 名古屋 | 会社専用AI社員・AIエージェント | 株式会社バンテックス",
         "h1": "名古屋で会社専用のAI社員を作る",
         "description": "名古屋でAI社員・AIエージェントの導入を相談するなら株式会社バンテックス。問い合わせ対応、社内確認、発信、営業補助など会社専用のAI社員を設計します。",
@@ -113,10 +116,11 @@ PAGES = [
         ],
         "links": [
             ("AI社員サービス", "https://koala.bantex.jp/"),
+            ("議事録作成や領収書のExcel化をLINEで", "https://bantex.jp/line.html"),
             ("AI自動化 名古屋", "https://bantex.jp/seo/services/ai-automation-nagoya.html"),
             ("AI映像制作 名古屋", "https://bantex.jp/seo/services/ai-video-nagoya.html"),
             ("インスタ 自動投稿", "https://bantex.jp/seo/services/instagram-auto-posting.html"),
-            ("AIサービス一覧", "https://bantex.jp/ai-services.html"),
+            ("AIサービス一覧", "https://bantex.jp/#services"),
             ("お問い合わせ", "https://bantex.jp/#contact"),
         ],
         "faqs": [
@@ -167,7 +171,7 @@ PAGES = [
             ("AI映像制作サービス", "https://aimovie.bantex.jp/"),
             ("AI自動化 名古屋", "https://bantex.jp/seo/services/ai-automation-nagoya.html"),
             ("インスタ 自動投稿", "https://bantex.jp/seo/services/instagram-auto-posting.html"),
-            ("AIサービス一覧", "https://bantex.jp/ai-services.html"),
+            ("AIサービス一覧", "https://bantex.jp/#services"),
         ],
         "faqs": [
             ("AI映像制作では何秒くらいの動画を作れますか？", "SNSや広告では15秒から30秒程度の短尺動画が使いやすいです。LPや企業PVでは用途に合わせて尺を調整します。"),
@@ -178,16 +182,18 @@ PAGES = [
     },
     {
         "slug": "instagram-auto-posting",
+        "date_modified": "2026-12-13",
         "title": "インスタ 自動投稿 | Instagram自動投稿・LINE連携 | 株式会社バンテックス",
         "h1": "インスタ自動投稿・Instagram投稿自動化",
-        "description": "インスタ自動投稿・Instagram投稿自動化なら株式会社バンテックス。LINEで写真を送るだけで、AIが投稿文とハッシュタグを作り、Instagramへ予約投稿します。",
+        "description": "インスタ自動投稿・動画編集なら株式会社バンテックス。写真や動画をLINEで送るだけで、AI監督が編集、投稿文作成、Instagramへの1日1投稿まで支援します。",
         "keywords": "インスタ 自動投稿,Instagram自動投稿,インスタ 投稿 自動化,Instagram 投稿 自動化,LINE Instagram投稿,SNS自動化,店舗SNS運用,名古屋 インスタ 自動投稿",
         "label": "Instagram Auto",
-        "lead": "インスタ運用は大切でも、写真選び、文章作成、ハッシュタグ、投稿時間の管理を毎日続けるのは負担です。BANTEXのココトモSNSは、LINEで写真を送るだけでInstagram投稿までつなげる店舗向けの自動投稿サービスです。",
+        "social_description": "写真も動画もLINEで送るだけ。AI監督が編集、投稿文作成、Instagramへの1日1投稿まで支援します。",
+        "lead": "インスタ運用は大切でも、写真や動画の編集、文章作成、ハッシュタグ、投稿時間の管理を毎日続けるのは負担です。BANTEXのココトモSNSは、LINEで写真や動画を送るだけでInstagram投稿までつなげる事業者向けのSNS運用サービスです。",
         "summary": [
-            "LINEで写真を送るだけで、AIがInstagram向けの投稿文とハッシュタグを作ります。",
+            "LINEで写真や動画を送るだけで、AI監督が編集、投稿文、ハッシュタグを整えます。",
             "決めた時間に予約投稿できるため、店舗スタッフが毎日投稿作業を抱えにくくなります。",
-            "飲食店、美容室、サロン、整体院など、写真で魅力を伝える店舗の継続投稿に向いています。",
+            "美容、飲食、医療介護、子育て、スクールなど、集客と採用を続けたい事業者に向いています。",
         ],
         "sections": [
             {
@@ -196,7 +202,7 @@ PAGES = [
             },
             {
                 "heading": "LINEからInstagramへつなげる仕組み",
-                "body": "ココトモSNSでは、店舗スタッフがLINEで写真やメモを送ると、AIが内容を読み取り、Instagram向けの投稿文とハッシュタグ案を作成します。投稿時間をあらかじめ設定しておけば、決めた時間にInstagramへ投稿できます。普段から使っているLINEを入口にすることで、管理画面に毎回ログインする負担を減らせます。",
+                "body": "ココトモSNSでは、スタッフがLINEで写真や動画、メモを送ると、AI監督が内容を読み取り、見どころ選び、長さ調整、音楽、テロップ、投稿文とハッシュタグを整えます。決めた時間に1日1投稿できるため、管理画面に毎回ログインする負担を減らせます。",
             },
             {
                 "heading": "店舗SNS運用での使い方",
@@ -209,19 +215,20 @@ PAGES = [
         ],
         "fit": [
             "Instagram投稿が止まりがちな飲食店・美容室・サロン",
-            "LINEから写真を送るだけで投稿準備を済ませたい店舗",
+            "LINEから写真や動画を送るだけで投稿準備を済ませたい事業者",
             "投稿文やハッシュタグを考える時間を減らしたい事業者",
             "名古屋・愛知で店舗SNS運用を相談したい会社",
         ],
         "links": [
             ("ココトモSNS", "https://kokotomo-sns.bantex.jp/"),
+            ("インスタ自動投稿のLINE画面と料金", "https://bantex.jp/line.html#instagram"),
             ("AI映像制作 名古屋", "https://bantex.jp/seo/services/ai-video-nagoya.html"),
             ("AI自動化 名古屋", "https://bantex.jp/seo/services/ai-automation-nagoya.html"),
-            ("AIサービス一覧", "https://bantex.jp/ai-services.html"),
+            ("AIサービス一覧", "https://bantex.jp/#services"),
         ],
         "faqs": [
-            ("インスタ自動投稿は何が自動になりますか？", "写真やメモをもとにした投稿文作成、ハッシュタグ作成、予約投稿を自動化できます。運用により投稿前確認を挟むこともできます。"),
-            ("LINEからInstagramに投稿できますか？", "はい。ココトモSNSでは、LINEで写真を送る運用を入口にして、AIが投稿文を作りInstagram投稿につなげます。"),
+            ("インスタ自動投稿は何が自動になりますか？", "写真や動画をもとに、見どころ選び、長さ調整、音楽、テロップ、投稿文作成、Instagram投稿まで支援します。"),
+            ("LINEからInstagramに投稿できますか？", "はい。ココトモSNSでは、LINEで写真や動画を送る運用を入口にして、AI監督が編集と投稿文作成を行いInstagram投稿につなげます。"),
             ("店舗ごとの文章の雰囲気は調整できますか？", "はい。丁寧、親しみやすい、短め、絵文字控えめなど、店舗の雰囲気に合わせた投稿ルールを相談できます。"),
         ],
         "service_type": "Instagram自動投稿",
@@ -657,6 +664,7 @@ def absolute_url(slug: str) -> str:
 
 def render_page(page: dict, all_pages: list[dict]) -> str:
     url = absolute_url(page["slug"])
+    social_description = page.get("social_description", page["description"])
     summary_html = "\n".join(f"      <div class=\"summary-card\">{esc(item)}</div>" for item in page["summary"])
     sections_html = "\n".join(
         f"""      <section class=\"content-card\">
@@ -692,7 +700,7 @@ def render_page(page: dict, all_pages: list[dict]) -> str:
         "url": url,
         "inLanguage": "ja",
         "datePublished": TODAY,
-        "dateModified": TODAY,
+        "dateModified": page.get("date_modified", TODAY),
         "publisher": {
             "@type": "Organization",
             "name": "株式会社バンテックス",
@@ -762,13 +770,13 @@ def render_page(page: dict, all_pages: list[dict]) -> str:
   <meta property=\"og:type\" content=\"article\">
   <meta property=\"og:url\" content=\"{url}\">
   <meta property=\"og:title\" content=\"{esc(page["title"])}\">
-  <meta property=\"og:description\" content=\"{esc(page["description"])}\">
+  <meta property=\"og:description\" content=\"{esc(social_description)}\">
   <meta property=\"og:image\" content=\"https://bantex.jp/assets/generated/bantex-hero-command-desktop.jpg\">
   <meta property=\"og:site_name\" content=\"株式会社バンテックス\">
   <meta property=\"og:locale\" content=\"ja_JP\">
   <meta name=\"twitter:card\" content=\"summary_large_image\">
   <meta name=\"twitter:title\" content=\"{esc(page["title"])}\">
-  <meta name=\"twitter:description\" content=\"{esc(page["description"])}\">
+  <meta name=\"twitter:description\" content=\"{esc(social_description)}\">
   <meta name=\"twitter:image\" content=\"https://bantex.jp/assets/generated/bantex-hero-command-desktop.jpg\">
   <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">
   <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>
@@ -786,7 +794,7 @@ def render_page(page: dict, all_pages: list[dict]) -> str:
       <nav class=\"primary-nav\" aria-label=\"主要ナビゲーション\">
         <ul>
           <li><a href=\"https://bantex.jp/\">トップ</a></li>
-          <li><a href=\"https://bantex.jp/ai-services.html\">AIサービス</a></li>
+          <li><a href=\"https://bantex.jp/#services\">AIサービス</a></li>
           <li><a href=\"https://bantex.jp/#fields\">3部門</a></li>
           <li><a href=\"https://bantex.jp/#contact\">お問い合わせ</a></li>
         </ul>
@@ -918,7 +926,7 @@ def render_index(all_pages: list[dict]) -> str:
       <nav class=\"primary-nav\" aria-label=\"主要ナビゲーション\">
         <ul>
           <li><a href=\"https://bantex.jp/\">トップ</a></li>
-          <li><a href=\"https://bantex.jp/ai-services.html\">AIサービス</a></li>
+          <li><a href=\"https://bantex.jp/#services\">AIサービス</a></li>
           <li><a href=\"https://bantex.jp/#contact\">お問い合わせ</a></li>
         </ul>
       </nav>
@@ -973,16 +981,18 @@ def upsert_sitemap() -> None:
     text = SITEMAP_PATH.read_text(encoding="utf-8")
     entries = [
         ("https://bantex.jp/", "1.0", "weekly"),
-        ("https://bantex.jp/ai-services.html", "0.9", "weekly"),
         ("https://bantex.jp/llms.txt", "0.4", "weekly"),
         ("https://bantex.jp/seo/services/", "0.8", "monthly"),
     ]
     entries.extend((absolute_url(page["slug"]), "0.75", "monthly") for page in PAGES)
 
+    page_dates = {absolute_url(page["slug"]): page.get("date_modified", TODAY) for page in PAGES}
+
     for loc, priority, changefreq in entries:
+        lastmod = page_dates.get(loc, TODAY)
         block = f"""  <url>
     <loc>{loc}</loc>
-    <lastmod>{TODAY}</lastmod>
+    <lastmod>{lastmod}</lastmod>
     <changefreq>{changefreq}</changefreq>
     <priority>{priority}</priority>
   </url>"""
@@ -991,14 +1001,17 @@ def upsert_sitemap() -> None:
             + r"    <loc>"
             + re.escape(loc)
             + r"</loc>\n"
-            + r"    <lastmod>.*?</lastmod>\n"
+            + r"    <lastmod>([^<]+)</lastmod>\n"
             + r"    <changefreq>.*?</changefreq>\n"
             + r"    <priority>.*?</priority>\n"
             + r"  </url>",
             re.DOTALL,
         )
-        if pattern.search(text):
-            text = pattern.sub(block, text)
+        existing = pattern.search(text)
+        if existing:
+            # Keep newer dates from pages maintained outside this generator.
+            if existing.group(1) < lastmod:
+                text = pattern.sub(block, text)
         else:
             text = text.replace("</urlset>", block + "\n</urlset>")
 
