@@ -215,7 +215,7 @@ libraryMore?.addEventListener('click', () => {
   const expanded = libraryMore.getAttribute('aria-expanded') === 'true';
   libraryMore.setAttribute('aria-expanded', String(!expanded));
   libraryGrid?.classList.toggle('is-expanded', !expanded);
-  libraryMore.firstChild.textContent = expanded ? '全19サービスを見る ' : '代表サービスだけ表示 ';
+  libraryMore.firstChild.textContent = expanded ? '全' + serviceCards.length + 'サービスを見る ' : '代表サービスだけ表示 ';
   libraryMore.querySelector('span').textContent = expanded ? '＋' : '−';
 });
 
