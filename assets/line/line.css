@@ -415,3 +415,34 @@ dialog img {width:100%}
   html {scroll-behavior:auto}
   * {transition:none!important}
 }
+
+/* Five LINE services, with a wide fifth entry on smaller screens. */
+[href="#roumu"].choice,.plan:has([href="#roumu"]) {--accent:#075c58;--tint:#dbf5ef}
+.shift-art {width:100%;display:block;aspect-ratio:3/2;overflow:hidden;border-radius:16px 16px 0 0}
+.shift-art img {height:auto;width:177%;max-width:none;margin-left:-77%}
+.choice[href="#roumu"] .choice-price {line-height:1.4}
+.shift-prices {margin-top:18px;background:var(--mint);padding:16px;text-align:center;border-radius:14px;font-size:15px}
+.shift-prices b {display:block;margin-bottom:4px}
+.shift-prices span {display:inline-block;margin:0 9px;font-variant-numeric:tabular-nums}
+.shift-prices .textlink {margin-top:8px}
+@media(min-width:1051px){
+  .choices {grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+}
+@media(max-width:1050px){
+  .choice[href="#roumu"] {grid-column:1/-1;display:grid;grid-template-columns:45% 55%;grid-template-rows:1fr auto auto 1fr;justify-items:center;align-items:center;padding:0;overflow:hidden}
+  .shift-art {grid-column:1;grid-row:1/5;position:relative;min-height:166px;height:100%;aspect-ratio:1.56;border-radius:0}
+  .shift-art img {position:absolute;top:0;right:0;min-height:100%;object-fit:cover;object-position:right top;margin:0}
+  .choice[href="#roumu"] .choice-title {align-self:end;margin:10px 0 0}
+  .choice[href="#roumu"] .see {align-self:start;margin:8px auto 12px}
+}
+@media(min-width:741px) and (max-width:1150px){
+  .lead {gap:clamp(6px,1.3vw,14px)}
+  .jump {font-size:clamp(14px,1.56vw,17px);gap:4px}
+  .art {width:clamp(35px,4vw,48px)}
+}
+@media(max-width:740px){
+  .jump-roumu {grid-column:1/-1;justify-self:center}
+  .choice[href="#roumu"] {grid-template-columns:48% 52%}
+  .shift-prices span {display:block}
+  .shift-art {min-height:154px;aspect-ratio:auto}
+}

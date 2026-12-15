@@ -15,6 +15,7 @@ const plans = [
   ['receipt', '領収書のExcel化', '導入相談受付中', 100000, 29800],
   ['forecast', '仕入れ予測', '導入相談受付中', 100000, 29800],
   ['minutes', 'グループ議事録', '導入相談受付中', 0, 9800],
+  ['roumu', '労務AI', '導入相談受付中', 100000, 9800],
 ];
 
 test('LINE landing page references the official provider and one canonical URL', () => {
@@ -34,7 +35,7 @@ test('LINE landing page references the official provider and one canonical URL',
   assert.ok(read('robots.txt').includes('Sitemap: https://bantex.jp/sitemap.xml'));
 });
 
-test('The four anchored demonstrations, pricing table, structured data and text summary agree', () => {
+test('The five anchored demonstrations, pricing table, structured data and text summary agree', () => {
   const services = byType('Service');
   const list = byType('ItemList')[0];
   const rows = [...html.matchAll(/<tr class="plan">([\s\S]+?)<\/tr>/g)].map(m => m[1]);
@@ -78,4 +79,24 @@ test('Official homepage and relevant service guides link directly to the LINE pa
     const source = read('seo/services/' + slug + '.html');
     assert.ok(source.includes('href="' + url + (slug === 'instagram-auto-posting' ? '#instagram' : '') + '"'));
   }
+});
+
+test('The BANTEX catalogue connects all LINE plans to the demos and the same labour service', () => {
+  const lp = read('roumu-ai.html');
+  const ids = [...html.matchAll(/class="choice" href="#([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(ids, plans.map(([id]) => id));
+  assert.equal(structured(lp).provider['@id'], structured(home)['@id']);
+  assert.ok(html.includes('LINEでできる<em>5つのこと'));
+  assert.ok(html.includes('労務AIの月額料金（税込）'));
+  for (const [i,limit] of [20,50,100].entries()) {
+    const price = structured(lp).offers[i].price.toLocaleString('ja-JP');
+    assert.ok(html.includes(limit + '人まで ' + price + '円'));
+  }
+  for (const id of ['demo','report','price']) {
+    assert.ok(html.includes('href="roumu-ai.html#' + id + '"'));
+    assert.ok(lp.includes('id="' + id + '"'));
+  }
+  const list = read('seo/services/index.html');
+  assert.equal(structured(list).itemListElement.filter(i=>i.item.url==='https://bantex.jp/roumu-ai.html').length,1);
+  assert.ok(list.includes('href="https://bantex.jp/roumu-ai.html"'));
 });
