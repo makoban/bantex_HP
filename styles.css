@@ -1019,9 +1019,9 @@ footer > div { padding-top: 18px; display: flex; justify-content: space-between;
 }
 .youtube-business__promo {
   display: grid;
-  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(19.5rem, 1fr) minmax(0, 2fr);
   align-items: center;
-  gap: clamp(20px, 4vw, 56px);
+  gap: clamp(20px, 3vw, 44px);
   margin-top: clamp(34px, 5vw, 72px);
   padding: clamp(14px, 3vw, 40px);
   border: 1px solid var(--youtube-rule);
@@ -1029,8 +1029,14 @@ footer > div { padding-top: 18px; display: flex; justify-content: space-between;
   scroll-margin-top: 80px;
 }
 .youtube-business__promo-copy,
+.youtube-business__promo-videos,
 .youtube-business__promo-video {
   min-width: 0;
+}
+.youtube-business__promo-videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 22px);
 }
 .youtube-business__promo-tagline {
   margin: 8px 0 0;
@@ -1043,7 +1049,8 @@ footer > div { padding-top: 18px; display: flex; justify-content: space-between;
   font-size: clamp(14px, 1.15vw, 16px);
 }
 .youtube-business__promo-video {
-  display: block;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--youtube-rule);
   background: var(--youtube-bg);
 }
@@ -1054,6 +1061,7 @@ footer > div { padding-top: 18px; display: flex; justify-content: space-between;
 }
 .youtube-business__promo-video > span {
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
@@ -1066,8 +1074,13 @@ footer > div { padding-top: 18px; display: flex; justify-content: space-between;
 .youtube-business__promo-video:hover {
   border-color: var(--youtube-accent);
 }
-@media (max-width: 767px) {
+@media (max-width: 1099px) {
   .youtube-business__promo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .youtube-business__promo-videos {
     grid-template-columns: minmax(0, 1fr);
   }
 }
