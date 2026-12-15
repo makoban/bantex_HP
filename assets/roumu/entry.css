@@ -1,0 +1,11 @@
+.roumu-entry{display:grid;grid-template-columns:1.28fr 1fr;align-items:center;gap:25px;background:#edfff4;color:#08392e;max-width:1140px;margin:26px 0 36px calc(16.7% + 3vw);padding:14px;border-radius:16px}
+.roumu-entry img{border-radius:10px;width:100%;height:auto;display:block}
+.roumu-entry div{min-width:0}
+.roumu-entry h3{font:900 32px/1.3 var(--body);margin:0 0 9px;color:#005540}
+.roumu-entry p{margin:0 0 17px;font-size:16px;font-weight:700;line-height:1.75}
+.roumu-entry p span{display:inline-block}
+.roumu-entry b{display:inline-block;font-size:15px;background:#006240;color:#fff;border-radius:28px;padding:11px 22px}
+.roumu-entry:hover b{background:#103e32}
+@media(max-width:1200px){.roumu-entry{margin-left:0}}
+@media(max-width:800px){.roumu-entry{gap:13px;grid-template-columns:1fr 1fr}.roumu-entry p,.roumu-entry b{font-size:13px}.roumu-entry h3{font-size:23px}}
+@media(max-width:660px){.roumu-entry{grid-template-columns:1fr;text-align:center;padding:10px 10px 17px}.roumu-entry h3{font-size:21px}.roumu-entry p{margin-bottom:12px}.roumu-entry b{padding:10px 15px}}
