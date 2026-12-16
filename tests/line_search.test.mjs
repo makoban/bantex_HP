@@ -15,7 +15,7 @@ const plans = [
   ['receipt', '領収書のExcel化', '導入相談受付中', 100000, 29800],
   ['forecast', '仕入れ予測', '導入相談受付中', 100000, 29800],
   ['minutes', 'グループ議事録', '導入相談受付中', 0, 9800],
-  ['roumu', '労務AI', '導入相談受付中', 100000, 9800],
+  ['roumu', '労務AI', '導入相談受付中', 100000, 19800],
 ];
 
 test('LINE landing page references the official provider and one canonical URL', () => {
@@ -58,7 +58,7 @@ test('The five anchored demonstrations, pricing table, structured data and text 
     assert.equal(month.referenceQuantity.unitCode, 'MON');
     assert.equal(month.referenceQuantity.value, 1);
     for (const price of [once, month]) {
-      assert.equal(price.valueAddedTaxIncluded, true);
+      assert.equal(price.valueAddedTaxIncluded, id !== 'roumu');
       assert.equal(price.priceCurrency, 'JPY');
     }
     const demo = html.split('<article id="' + id + '"')[1].split('</article>')[0];
@@ -69,7 +69,7 @@ test('The five anchored demonstrations, pricing table, structured data and text 
     assert.deepEqual(row.replace(/<[^>]+>/g, '').match(/無料|[0-9,]+円/g), amounts);
     const entry = summary.find(l => l.includes('](' + anchor + ')'));
     assert.ok(entry.includes(name) && entry.includes(state));
-    assert.ok(entry.includes('設定費' + amounts[0] + '、月額' + amounts[1] + '（税込）'));
+    assert.ok(entry.includes('設定費' + amounts[0] + '、月額' + amounts[1] + (id === 'roumu' ? '（税別）' : '（税込）')));
   }
 });
 
@@ -87,7 +87,7 @@ test('The BANTEX catalogue connects all LINE plans to the demos and the same lab
   assert.deepEqual(ids, plans.map(([id]) => id));
   assert.equal(structured(lp).provider['@id'], structured(home)['@id']);
   assert.ok(html.includes('LINEでできる<em>5つのこと'));
-  assert.ok(html.includes('労務AIの月額料金（税込）'));
+  assert.ok(html.includes('労務AIの月額料金（税別）'));
   for (const [i,limit] of [20,50,100].entries()) {
     const price = structured(lp).offers[i].price.toLocaleString('ja-JP');
     assert.ok(html.includes(limit + '人まで ' + price + '円'));

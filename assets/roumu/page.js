@@ -50,8 +50,8 @@ function quote(){
  const n=count.valueAsNumber;
  const tier=!count.validity.valid?-1:n<=20?0:n<=50?1:n<=100?2:3;
  all('[data-tier]').forEach((e,i)=>e.classList.toggle('selected',i===tier));
- one('output span').textContent=tier>=0&&tier<3?'初期設定費＋1か月分':'スタッフ数';
- one('output strong').textContent=tier===-1?'1人以上の整数を入力':tier===3?'個別にご相談ください':(100000+[9800,15000,25000][tier]).toLocaleString('ja-JP')+'円';
+ one('output span').textContent=tier>=0&&tier<3?'初期設定費＋1か月分（税別）':'スタッフ数';
+ one('output strong').textContent=tier===-1?'1人以上の整数を入力':tier===3?'個別にご相談ください':(100000+[19800,29800,49800][tier]).toLocaleString('ja-JP')+'円';
  one('output').classList.toggle('other',tier===-1||tier===3);
 }
 count.oninput=quote;quote();

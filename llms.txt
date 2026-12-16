@@ -14,8 +14,8 @@ Official LLM summary source: https://bantex.jp/llms.txt
 
 - 公式サイト: https://bantex.jp/
 - AIサービス一覧（トップページ内）: https://bantex.jp/#services
-- [LINEで業務改善](https://bantex.jp/line.html) では、ココトモSNSのInstagram自動投稿と、導入相談受付中の領収書のExcel化・仕入れ予測・グループ議事録・労務AIを、画面例と税込料金で紹介しています。
-- [労務AI](https://bantex.jp/roumu-ai.html) はLINEでの欠勤連絡、代役の募集、打刻確認、管理者向け月報を支援。導入相談受付中。初期設定費100,000円、月額は20人まで9,800円、50人まで15,000円、100人まで25,000円（すべて税込）。
+- [LINEで業務改善](https://bantex.jp/line.html) では、ココトモSNSのInstagram自動投稿と、導入相談受付中の領収書のExcel化・仕入れ予測・グループ議事録・労務AIを、画面例と料金で紹介しています。労務AIは税別、ほかの4サービスは税込です。
+- [労務AI](https://bantex.jp/roumu-ai.html) はLINEでの欠勤連絡、代役の募集、打刻確認、管理者向け月報を支援。導入相談受付中。初期設定費100,000円、月額は20人まで19,800円、50人まで29,800円、100人まで49,800円（すべて税別）。
 - BoatSim 競艇AI分析シミュレーター: https://bantex.jp/boatsim.html
 - ガチャ導入サポート（小さく始めるガチャ売場・おまかせスタート全部込み18万円（税別）から）: https://gacha.bantex.jp/
 - サービス別SEOページ一覧: https://bantex.jp/seo/services/
@@ -70,7 +70,7 @@ BANTEXのAIサービスは、社員＝AIという考え方を軸に、問い合�
 - [領収書のExcel化](https://bantex.jp/line.html#receipt) は導入相談受付中。設定費100,000円、月額29,800円（税込）。LINEに送った領収書の写真から日付・購入先・金額などを読み取り、経費一覧をExcelにまとめます。
 - [仕入れ予測](https://bantex.jp/line.html#forecast) は導入相談受付中。設定費100,000円、月額29,800円（税込）。LINEに送った仕入れ・売上の記録と在庫数から、次の発注量の目安をお知らせします。自動発注は行いません。
 - [グループ議事録](https://bantex.jp/line.html#minutes) は導入相談受付中。設定費無料、月額9,800円（税込）。メンバーの同意を得てBANTEXをLINEグループに招待すると、参加後のメッセージから決定事項・担当者・期限をまとめます。過去の履歴や通話は対象外です。
-- [労務AI](https://bantex.jp/line.html#roumu) は導入相談受付中。20人までの料金は設定費100,000円、月額9,800円（税込）。50人までは月額15,000円、100人までは月額25,000円（税込）。[動画と勤怠月報](https://bantex.jp/roumu-ai.html#demo)で欠勤連絡、シフト調整、打刻確認の例を紹介します。
+- [労務AI](https://bantex.jp/line.html#roumu) は導入相談受付中。20人までの料金は初期設定費100,000円、月額19,800円（税別）。50人までは月額29,800円、100人までは月額49,800円（税別）。[動画と勤怠月報](https://bantex.jp/roumu-ai.html#demo)で欠勤連絡、シフト調整、打刻確認の例を紹介します。
 
 日々の操作は初期設定後にLINEで行います。Excelファイルの編集には対応アプリを使います。[利用条件とよくある質問](https://bantex.jp/line.html#faq)
 
