@@ -10,8 +10,16 @@ test('The homepage, search catalog, and sitemap link to the same service',()=>{
 });
 test('The service includes all prices, five scenes, and two sample report pages',()=>{
  const info=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
- assert.deepEqual(info.offers.map(a=>a.price),[9800,15000,25000]);
- for(const fee of ['100,000','9,800','15,000','25,000'])assert.ok(html.includes(fee));
+ assert.deepEqual(info.offers.map(a=>a.price),[19800,29800,49800]);
+ assert.doesNotMatch(html,/税込/);
+ assert.ok(home.includes('月額19,800円〜（税別）'));
+ assert.ok(html.includes('100,000<small>円</small>'));
+ assert.ok(html.includes('初期設定費＋1か月分（税別）</span><strong>119,800円'));
+ for(const offer of info.offers){
+  assert.equal(offer.priceSpecification.valueAddedTaxIncluded,false);
+  assert.equal(offer.priceSpecification.price,offer.price);
+  assert.ok(html.includes('<b>'+offer.price.toLocaleString('ja-JP')+'</b> 円'));
+ }
  assert.equal(html.match(/data-start="/g).length,5);
  assert.equal(html.match(/data-page="/g).length,2);
  assert.doesNotMatch(html,/ストックマート|stockmart|TSnyZvMZ9zU|AI労務LINE/i);
