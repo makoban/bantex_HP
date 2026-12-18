@@ -13,6 +13,8 @@ Official LLM summary source: https://bantex.jp/llms.txt
 ## 主要ページ
 
 - 公式サイト: https://bantex.jp/
+- [制服店向けLINE会員アプリ](https://bantex.jp/uniform-line/) は、家族ごとの会員証、学校別のご案内、お子さまの採寸予約、前日通知、ポイント・クーポンを紹介しています。
+- [制服屋専用たぬきレジ](https://bantex.jp/tanuki-regi/) は、学校指定品、サイズ加算、１着ごとのネーム、控えの発行、売り場の補充に対応するiPadレジです。
 - AIサービス一覧（トップページ内）: https://bantex.jp/#services
 - [LINEで業務改善](https://bantex.jp/line.html) では、ココトモSNSのInstagram自動投稿と、導入相談受付中の領収書のExcel化・仕入れ予測・グループ議事録・労務AIを、画面例と料金で紹介しています。労務AIは税別、ほかの4サービスは税込です。
 - [労務AI](https://bantex.jp/roumu-ai.html) はLINEでの欠勤連絡、代役の募集、打刻確認、管理者向け月報を支援。導入相談受付中。初期設定費100,000円、月額は20人まで19,800円、50人まで29,800円、100人まで49,800円（すべて税別）。
