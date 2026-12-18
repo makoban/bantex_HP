@@ -190,3 +190,16 @@ footer .brand{font-size:23px}
 .faq summary:before{grid-column:1}
 .faq summary:after{grid-column:3}
 @media(max-width:395px){article h3{font-size:17px}.hero-actions .btn{gap:6px}}
+
+.promise{margin:22px 0 0;font-weight:900;font-size:clamp(19px,5.05cqi,30px);letter-spacing:.01em}
+.promise strong{color:var(--a);font-weight:900;white-space:nowrap}
+.promise+.lead{margin-top:8px;font-size:clamp(15px,3.25cqi,19px)}
+.movie-heading{margin-bottom:16px}
+.explain{margin:0 0 30px;color:var(--text);font-weight:500;font-size:17px}
+.script+.script{margin-top:9px}
+.cross{display:block;border-radius:15px;box-shadow:0 6px 18px #071c3033;outline:2px solid #fff8;transition:box-shadow .18s}
+.cross img{width:100%;height:auto}
+.cross:hover,.cross:focus-visible{outline:4px solid var(--gold);box-shadow:0 9px 23px #10294466}
+@media(min-width:821px){.duo{grid-template-columns:44% 51%;gap:5%}.duo h2{font-size:37px}.duo p:not(.kicker){margin-top:16px}.duo .white{margin-top:16px}.duo{padding-block:44px}}
+@media(min-width:821px) and (max-width:1040px){.duo h2{font-size:28px}.mast{gap:14px}.mast nav{gap:14px;font-size:13px}.mast .topcta{padding-inline:14px}}
+@media(max-width:820px){.promise{margin-top:14px;font-size:clamp(17px,5.7cqi,25px)}.promise+.lead{margin-top:5px}.duo{display:flex;flex-direction:column;align-items:stretch;gap:19px}.cross{order:-1}.duo .white{margin-top:18px}.duo p:not(.kicker){margin-top:10px}.explain{font-size:15px;margin-bottom:21px}}

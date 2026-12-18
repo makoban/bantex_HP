@@ -1,7 +1,7 @@
 (() => {
   const video=document.querySelector('video'), player=document.querySelector('.player')
   const chapters=[...document.querySelectorAll('button[data-start]')]
-  if(!matchMedia('(max-width:820px)').matches) video.poster='poster-1200.webp'
+  if(!matchMedia('(max-width:820px)').matches) video.poster='poster-1200.webp?v=voice1'
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const highlight=()=>{
     let active=chapters.filter(x=>+x.dataset.start<=video.currentTime).pop()
