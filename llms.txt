@@ -2,7 +2,7 @@
 
 > AI自動化、AI社員、小型デジタルサイネージ、パイプベンダーの企画・制作・導入を支援する総合クリエイティブカンパニー。
 
-Last updated: 2026-12-16
+Last updated: 2026-12-21
 Canonical site: https://bantex.jp/
 Official LLM summary source: https://bantex.jp/llms.txt
 
@@ -13,8 +13,8 @@ Official LLM summary source: https://bantex.jp/llms.txt
 ## 主要ページ
 
 - 公式サイト: https://bantex.jp/
-- [制服店向けLINE会員アプリ](https://bantex.jp/uniform-line/) は、家族ごとの会員証、学校別のご案内、お子さまの採寸予約、前日通知、ポイント・クーポンを紹介しています。会員証、ご家族の登録、店頭クーポンの操作画面で使い方を確認できます。
-- [制服屋専用たぬきレジ](https://bantex.jp/tanuki-regi/) は、学校指定品、サイズ加算、１着ごとのネーム、控えの発行、売り場の補充に対応するiPadレジです。会員証・商品・注文・クーポンのQR読み取りと、前受金を差し引いた残金の受け取りを操作画面で紹介しています。
+- [制服店向けLINE会員アプリ](https://bantex.jp/uniform-line/) は、家族の会員証と採寸予約をまとめた制服店向け会員システムです。学校・学年別のご案内、採寸予約、前日の自動通知、ポイント・クーポンに対応。会員証、家族の登録、店頭クーポンの操作画面を掲載しています。通知にはLINE公式アカウントの設定、店頭での割引・ポイント利用にはレジ連携が必要です。 [LINE会員アプリパンフレット（PDF・A4両面）](https://bantex.jp/uniform-line/guide.pdf)
+- [制服屋専用たぬきレジ](https://bantex.jp/tanuki-regi/) は、学校ごとに指定品を写真で選べる制服店向けiPad POSレジです。サイズ加算や１着ごとのネーム、控えの発行、売り場の補充、出張販売に対応。会員証・商品・注文・クーポンのQRを判別し、注文QRから前受金を引いた残金と未渡しの商品を確認できます。 [制服屋専用たぬきレジパンフレット（PDF・A4両面）](https://bantex.jp/tanuki-regi/guide.pdf)
 - AIサービス一覧（トップページ内）: https://bantex.jp/#services
 - [LINEで業務改善](https://bantex.jp/line.html) では、ココトモSNSのInstagram自動投稿と、導入相談受付中の領収書のExcel化・仕入れ予測・グループ議事録・労務AIを、画面例と料金で紹介しています。労務AIは税別、ほかの4サービスは税込です。
 - [労務AI](https://bantex.jp/roumu-ai.html) はLINEでの欠勤連絡、代役の募集、打刻確認、管理者向け月報を支援。導入相談受付中。初期設定費100,000円、月額は20人まで19,800円、50人まで29,800円、100人まで49,800円（すべて税別）。
