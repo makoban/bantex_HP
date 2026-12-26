@@ -1,0 +1,1 @@
+import{t}from"./near.js";function e(e,{calm:n}){let r=e.querySelector(`.bz-tube picture`);if(n||!r?.animate)return;let i=`translate(-150%, -50%)`;r.style.transform=i,t([r.parentElement],`0px 0px -14% 0px`,()=>{r.style.transform=``,r.animate([{transform:i},{transform:`translate(-50%, -50%)`}],{duration:1500,easing:`cubic-bezier(.16, .7, .2, 1)`})})}export{e as init};

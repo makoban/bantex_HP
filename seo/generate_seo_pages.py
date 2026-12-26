@@ -240,6 +240,8 @@ def generate_content_offline(industry, pattern, services_info):
     name = industry["name"]
 
     # パターン別のコンテンツテンプレート
+    topics = industry.get("sns_topics", "")
+    solo = name in ("パーソナルトレーナー", "占い師", "カメラマン", "ライター", "コンサルタント")
     content_map = {
         "ai-hp": {
             "meta_description": f"{name}のホームページをAIで簡単作成。テキスト入力だけで10分でプロ品質のHPが完成。初期費用3,980円、月額480円で{name}の集客力を高めるホームページを。",
@@ -276,38 +278,48 @@ def generate_content_offline(industry, pattern, services_info):
             "cta_text": f"{name}のホームページ、AIで今すぐ作りませんか？"
         },
         "ai-sns": {
-            "meta_description": f"{name}のX(Twitter)運用をAIで完全自動化。HPのURLを登録するだけで毎日2回、年730投稿を自動配信。月額9,800円で{name}のSNS集客を強化。",
+            "meta_description": f"{name}のInstagram投稿をAIで自動化。写真や動画をLINEで送るだけで、加工、投稿文とハッシュタグの作成、1日1投稿まで。月額19,800円（税込）のココトモSNS。",
             "h1": f"{name}のSNS運用をAIで自動化",
-            "intro": f"{name}を運営していて「SNSをやらなきゃと思っているけど、毎日投稿する時間がない」「何を投稿すればいいかわからない」というお悩みはありませんか？バンテックスのX自動投稿サービスなら、{name}のHPのURLを登録するだけで、AIが毎日自動的に投稿を生成・配信します。",
+            "intro": f"{name}{'として活動していて' if solo else 'を営んでいて' if name in ('農家', '解体業者') else 'を運営していて'}「SNSをやらなきゃと思っているけど、毎日投稿する時間がない」「何を投稿すればいいかわからない」というお悩みはありませんか？ココトモSNSなら、写真や動画をLINEで送るだけ。AIが加工と投稿文・ハッシュタグの作成を行い、設定した時刻にInstagramへ自動投稿します。",
             "sections": [
                 {
-                    "h2": f"{name}がSNSを活用すべき理由",
-                    "content": f"SNSは今や{name}の集客に欠かせないチャネルです。特にX（旧Twitter）は、リアルタイム性が高く、{name}の日々の情報発信や新メニュー・キャンペーンの告知に最適です。フォロワーとの直接的なコミュニケーションを通じて、{name}のファンを増やし、リピーター獲得につなげることができます。実際にSNS経由での来店・問い合わせが売上の20%以上を占める{name}も増えています。"
+                    "h2": f"{name}のInstagram、何を投稿する？",
+                    "content": f"たとえば、{topics}。{name}の毎日の仕事の中に、投稿の題材があります。スマホで撮った写真や動画を、いつものLINEに送ってください。" + ("" if solo else "\n商品・サービスを伝える集客の投稿と、スタッフや職場の雰囲気を伝える採用の投稿を組み合わせることもできます。")
                 },
                 {
-                    "h2": "AI自動投稿で手間ゼロのSNS運用",
-                    "content": f"バンテックスのX自動投稿サービスは、{name}のHPの内容をAIが読み取り、業種に合った投稿文を自動生成します。毎日朝8時と夜20時の2回、自動で投稿。年間730投稿が完全自動で行われるため、スタッフが投稿作業に時間を取られることはありません。投稿内容はAIが{name}の特徴や季節性を考慮して自動生成するため、マンネリ化も防げます。"
+                    "h2": "LINEで送るだけ。加工も投稿文もAIにおまかせ",
+                    "content": "写真は明るさ・色・構図を整え、動画は見どころを選んで見やすい長さに編集します。音楽やテロップ、投稿文、ハッシュタグもAIが用意し、設定した時刻にInstagramへ自動投稿します。投稿は原則1日1回です。\n入れたい言葉や加工の希望があるときだけ、LINEでひと言添えてください。"
+                },
+                {
+                    "h2": "投稿の前に決めておくこと",
+                    "content": "写真に写ってはいけないもの、価格表記、医療・美容系の表現、キャンペーン条件などは、人の確認が必要になる場合があります。自動化する部分と人が見る部分を分けて設計します。"
                 },
                 {
                     "h2": "料金と導入の流れ",
-                    "content": f"月額9,800円（7日間無料トライアル付き）で、{name}のSNS運用を完全自動化できます。導入は簡単3ステップ：1)アカウント登録、2){name}のHPのURLを入力、3)X連携を許可。これだけで翌日からAIが自動投稿を開始します。7日間の無料トライアルで効果を実感してからご契約いただけます。"
+                    "content": "ココトモSNSは月額19,800円（税込）、設定費は無料です。1か月単位の自動更新で、お支払いはクレジットカードです。\n初回決済後、InstagramとLINEの確認、初期設定、テスト投稿を行い、通常1〜7営業日以内に開始します。Instagramの接続と初期設定は、バンテックスがサポートします。\n素材が送られていない場合や、アカウントの制限などにより、投稿できないことがあります。"
                 }
             ],
             "faq": [
                 {
                     "question": f"{name}のSNS投稿、何を書けばいいですか？",
-                    "answer": f"バンテックスのAI自動投稿なら、{name}のHP情報をもとにAIが自動で投稿文を作成します。新メニュー紹介、季節のおすすめ、お役立ち情報など、{name}に合った内容を自動生成します。"
+                    "answer": "投稿文とハッシュタグは、送っていただいた写真・動画に合わせてAIが作成します。写真だけでは伝わらない内容があるときは、LINEでひと言伝えてください。"
                 },
                 {
-                    "question": "自動投稿の内容は変更できますか？",
-                    "answer": "はい、AIが生成した投稿内容は事前に確認・編集が可能です。完全自動にすることも、承認制にすることもお選びいただけます。"
+                    "question": "いつものLINEだけで使えますか？",
+                    "answer": "初期設定とInstagramの接続後は、基本はLINEへ写真・動画を送るだけです。専用の編集アプリを操作する手間はありません。"
                 },
                 {
-                    "question": "既存のXアカウントでも使えますか？",
-                    "answer": "はい、既存のXアカウントをそのまま連携してお使いいただけます。新規アカウント作成のサポートも行っています。"
+                    "question": "投稿文の雰囲気は調整できますか？",
+                    "answer": "はい。丁寧、親しみやすい、短め、絵文字控えめなど、雰囲気に合わせた投稿ルールを相談できます。"
+                },
+                {
+                    "question": "Instagramの設定が分からなくても大丈夫ですか？",
+                    "answer": "現在のアカウント状況を確認し、初期設定からご案内します。導入時はお客様専用URLでInstagramの承認をしていただき、BANTEXが接続を確認した後に投稿用LINEをご案内します。"
                 }
             ],
-            "cta_text": f"{name}のSNS運用、AIに任せませんか？"
+            "cta_text": f"{name}のSNS運用、AIに任せませんか？",
+            "cta_link": ("https://kokotomo-sns.bantex.jp/", "ココトモSNSを詳しく見る"),
+            "first_service": {"name": "ココトモSNS（LINE×Instagram）", "reason": "LINEで写真や動画を送るだけで、Instagramへ自動投稿。月額19,800円（税込）、設定費は無料です。", "url": "https://kokotomo-sns.bantex.jp/"}
         },
         "ai-shuukyaku": {
             "meta_description": f"{name}の集客にAIを活用。ホームページ作成からSNS運用、顧客対応まで、{name}に最適なAI集客ツールをご提案。名古屋発のAIサービス、バンテックス。",
@@ -320,7 +332,7 @@ def generate_content_offline(industry, pattern, services_info):
                 },
                 {
                     "h2": f"{name}におすすめのAI集客ツール",
-                    "content": f"バンテックスでは{name}の集客に役立つ複数のAIサービスを提供しています。まずはホームページ。OnePage-Flashならテキスト入力だけで{name}専用のHPを自動生成（初期3,980円）。次にSNS。X自動投稿サービスで毎日2回の自動投稿（月額9,800円）。そしてLINE対応。ココトモカスタマーで24時間AI自動応答。これらを組み合わせることで、{name}の集客を全方位でカバーできます。"
+                    "content": f"バンテックスでは{name}の集客に役立つ複数のAIサービスを提供しています。まずはホームページ。OnePage-Flashならテキスト入力だけで{name}専用のHPを自動生成（初期3,980円）。そしてLINE対応。ココトモカスタマーで24時間AI自動応答。これらを組み合わせることで、{name}の集客を全方位でカバーできます。"
                 },
                 {
                     "h2": "まずは小さく始めて、効果を実感",
@@ -372,7 +384,7 @@ def generate_content_offline(industry, pattern, services_info):
                 },
                 {
                     "question": "どのサービスから始めればいいですか？",
-                    "answer": f"{name}の課題に合わせてお選びください。集客強化ならOnePage-Flash（HP作成）、情報発信ならX自動投稿、顧客対応の効率化ならココトモカスタマー（LINE×AI）がおすすめです。"
+                    "answer": f"{name}の課題に合わせてお選びください。集客強化ならOnePage-Flash（HP作成）、顧客対応の効率化ならココトモカスタマー（LINE×AI）がおすすめです。"
                 }
             ],
             "cta_text": f"{name}の業務、AIでもっとスマートに"
@@ -425,6 +437,8 @@ def generate_content_offline(industry, pattern, services_info):
             "url": svc["url"],
         })
 
+    if content_template.get("first_service"):
+        recommended = [content_template["first_service"]] + recommended[:3 - sum(k in industry.get("relevant_services", []) for k in ("sns", "koubo"))]
     content_template["recommended_services"] = recommended
     return content_template
 
@@ -562,6 +576,10 @@ def render_page(template, industry, pattern, content):
 
     for key, value in replacements.items():
         html = html.replace(key, value)
+
+    if content.get("cta_link"):
+        url, label = content["cta_link"]
+        html = html.replace('<a href="https://bantex.jp/ai-services.html" class="seo-cta-btn">AIサービス一覧を見る</a>', f'<a href="{url}" class="seo-cta-btn">{label}</a>')
 
     return html, slug
 

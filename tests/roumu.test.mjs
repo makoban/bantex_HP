@@ -4,15 +4,15 @@ import test from 'node:test';
 const read = f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
 const home=read('index.html'), html=read('roumu-ai.html');
 test('The homepage, search catalog, and sitemap link to the same service',()=>{
- assert.ok(home.match(/href="roumu-ai.html"/g).length>=2);
- assert.equal(home.match(/class="library-card[^"]*"/g).length,Number(home.match(/data-service-count>(\d+)/)[1]));
+ assert.ok(home.match(/href="(?:https:\/\/bantex\.jp\/)?roumu-ai\.html"/g).length>=2);
+ assert.equal(home.match(/class="sv-row(?: [^"]*)?"/g).length,Number(home.match(/id="sv-n">(\d+)/)[1]));
  for(const f of ['sitemap.xml','llms.txt'])assert.ok(read(f).includes('https://bantex.jp/roumu-ai.html'));
 });
 test('The service includes all prices, five scenes, and two sample report pages',()=>{
  const info=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
  assert.deepEqual(info.offers.map(a=>a.price),[19800,29800,49800]);
  assert.doesNotMatch(html,/税込/);
- assert.ok(home.includes('月額19,800円〜（税別）'));
+ assert.ok(home.replace(/<[^>]+>|[\s\u200b]+/g,'').includes('月額19,800円〜（税別）'));
  assert.ok(html.includes('100,000<small>円</small>'));
  assert.ok(html.includes('初期設定費＋1か月分（税別）</span><strong>119,800円'));
  for(const offer of info.offers){

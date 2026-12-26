@@ -1,0 +1,1 @@
+function e(e,t,n){let r=new IntersectionObserver(e=>{for(let t of e.sort((e,t)=>e.boundingClientRect.top-t.boundingClientRect.top))t.isIntersecting&&(r.unobserve(t.target),n(t.target))},{rootMargin:t});for(let t of e)t&&r.observe(t);return r}export{e as t};

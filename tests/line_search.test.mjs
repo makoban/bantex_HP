@@ -74,7 +74,7 @@ test('The five anchored demonstrations, pricing table, structured data and text 
 });
 
 test('Official homepage and relevant service guides link directly to the LINE page', () => {
-  assert.ok(home.includes('href="line.html"'));
+  assert.match(home, /href="(?:https:\/\/bantex\.jp\/)?line\.html"/);
   for (const slug of ['ai-automation-nagoya', 'ai-staff-nagoya', 'instagram-auto-posting']) {
     const source = read('seo/services/' + slug + '.html');
     assert.ok(source.includes('href="' + url + (slug === 'instagram-auto-posting' ? '#instagram' : '') + '"'));
