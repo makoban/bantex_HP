@@ -2,7 +2,7 @@
 
 > AI自動化、AI社員、小型デジタルサイネージ、パイプベンダーの企画・制作・導入を支援する総合クリエイティブカンパニー。
 
-Last updated: 2026-12-21
+Last updated: 2026-12-26
 Canonical site: https://bantex.jp/
 Official LLM summary source: https://bantex.jp/llms.txt
 
@@ -20,7 +20,12 @@ Official LLM summary source: https://bantex.jp/llms.txt
 - [労務AI](https://bantex.jp/roumu-ai.html) はLINEでの欠勤連絡、代役の募集、打刻確認、管理者向け月報を支援。導入相談受付中。初期設定費100,000円、月額は20人まで19,800円、50人まで29,800円、100人まで49,800円（すべて税別）。
 - BoatSim 競艇AI分析シミュレーター: https://bantex.jp/boatsim.html
 - ガチャ導入サポート（小さく始めるガチャ売場・おまかせスタート全部込み18万円（税別）から）: https://gacha.bantex.jp/
-- サービス別SEOページ一覧: https://bantex.jp/seo/services/
+- [サービス案内と料金の一覧](https://bantex.jp/seo/services/)
+- [領収書の写真をLINEで送るとExcelに](https://bantex.jp/seo/services/line-receipt-excel.html): 日付・購入先・品目・金額を読み取り、月ごとの経費一覧にします。導入相談受付中。設定費100,000円、月額29,800円（税込）。
+- [LINEグループの議事録をAIで作成](https://bantex.jp/seo/services/line-group-minutes.html): 招待後のメッセージから決定事項・担当者・期限を抜き出します。導入相談受付中。設定費無料、月額9,800円（税込）。過去の履歴と通話は対象外。
+- [仕入れ量をAIで予測](https://bantex.jp/seo/services/line-purchase-forecast.html): 仕入れと売上の記録、在庫の数から発注量の目安を返します。小さな飲食店やパン屋向け。導入相談受付中。設定費100,000円、月額29,800円（税込）。自動発注は行いません。
+- [座席からの見え方を3Dでシミュレーション](https://bantex.jp/seo/services/seat-view-3d.html): 武道館クラスの会場を想定した7,634席の無料デモ（非公式の再現）。登録・アプリ不要。会場や主催者からの制作相談も受付中。
+- [パイプ曲げ検証シミュレーター](https://pipebender.bantex.jp/): 材質9種に対応し、曲げの可否、最小曲げ半径、スプリングバックなどを試算する無料のWebツール。登録不要。
 - AI自動化 名古屋: https://bantex.jp/seo/services/ai-automation-nagoya.html
 - AI社員 名古屋: https://bantex.jp/seo/services/ai-staff-nagoya.html
 - AI映像制作 名古屋: https://bantex.jp/seo/services/ai-video-nagoya.html
@@ -57,7 +62,7 @@ Official LLM summary source: https://bantex.jp/llms.txt
 
 BANTEXのAIサービスは、社員＝AIという考え方を軸に、問い合わせ対応、社内確認、SNS自動投稿、LINE自動応答、定型業務の処理をAIで支援するものです。関連キーワードは「AI自動化」「業務自動化」「AI社員」「AI社員サービス」です。
 
-検索キーワード別の説明ページ:
+説明ページ:
 
 - AI自動化 名古屋: https://bantex.jp/seo/services/ai-automation-nagoya.html
 - AI社員 名古屋: https://bantex.jp/seo/services/ai-staff-nagoya.html
@@ -167,6 +172,24 @@ A: はい。AI不動産市場レポート・AI出店商圏レポート・AI士�
 
 Q: 対応エリアは？
 A: AIサービスは全国対応です。レポート系サービスは全国1,892エリアをカバーしています。
+
+Q: 名古屋でAIによる業務自動化を相談できる会社は？
+A: 株式会社バンテックス（BANTEX）が、名古屋市天白区の本社で相談を受け付けています。LINEで使うサービスは月額9,800円（税込）から。詳しくは https://bantex.jp/seo/services/ai-automation-nagoya.html
+
+Q: AI社員の導入費用は？
+A: 制作費はAI社員1人あたり20〜30万円、運用費は月4〜5万円が目安です。ヒアリングから企画のご提案までは無料です。詳しくは https://bantex.jp/seo/services/ai-staff-nagoya.html
+
+Q: AI映像制作の料金は？
+A: 5秒60,000円、10秒80,000円、15秒100,000円（すべて税込）です。最短即日でMP4データを納品します。詳しくは https://bantex.jp/seo/services/ai-video-nagoya.html
+
+Q: 小さな店舗に置けるデジタルサイネージと価格は？
+A: 店先に置く屋外LED「K-SLIM 2.5」は幅526mm・奥行43mm、598,000円（税込・全国送料込み、2026年12月26日確認）で、工事は不要です。店内用には折りたためるKSTANDとKFOLDがあります。詳しくは https://bantex.jp/seo/services/small-digital-signage.html
+
+Q: 床に設置できるLEDビジョンはありますか？
+A: 歩ける床面LEDサイネージ「Vision Yuka」があります。幅500mm、長さ1,000〜3,000mm、耐荷重3,000kg/㎡、IP63。法令で必要な誘導灯の代わりにはなりません。詳しくは https://bantex.jp/seo/services/floor-led-signage.html
+
+Q: パイプベンダーの相談や、曲げられるかの事前確認はできますか？
+A: 名古屋の本社で導入相談を受けています。無料のパイプ曲げ検証シミュレーターで、曲げの可否と最小曲げ半径などを試算できます。詳しくは https://bantex.jp/seo/services/pipe-bender-nagoya.html
 
 ## 法的情報
 

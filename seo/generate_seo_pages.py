@@ -539,7 +539,7 @@ def render_page(template, industry, pattern, content):
                     "@type": "ListItem",
                     "position": 2,
                     "name": "AIサービス一覧",
-                    "item": "https://bantex.jp/ai-services.html",
+                    "item": "https://bantex.jp/#services",
                 },
                 {
                     "@type": "ListItem",
@@ -579,7 +579,7 @@ def render_page(template, industry, pattern, content):
 
     if content.get("cta_link"):
         url, label = content["cta_link"]
-        html = html.replace('<a href="https://bantex.jp/ai-services.html" class="seo-cta-btn">AIサービス一覧を見る</a>', f'<a href="{url}" class="seo-cta-btn">{label}</a>')
+        html = html.replace('<a href="https://bantex.jp/#services" class="seo-cta-btn">AIサービス一覧を見る</a>', f'<a href="{url}" class="seo-cta-btn">{label}</a>')
 
     return html, slug
 

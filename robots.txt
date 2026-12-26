@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /seo/template.html
 
 Sitemap: https://bantex.jp/sitemap.xml

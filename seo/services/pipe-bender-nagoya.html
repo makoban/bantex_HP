@@ -20,6 +20,7 @@
   <meta name="twitter:title" content="パイプベンダー 名古屋 | パイプ曲げ加工機・産業機械相談 | 株式会社バンテックス">
   <meta name="twitter:description" content="名古屋でパイプベンダー・パイプ曲げ加工機を相談するなら株式会社バンテックス。製造現場の加工条件、機種選定、導入相談に対応します。">
   <meta name="twitter:image" content="https://bantex.jp/assets/generated/bantex-hero-command-desktop.jpg">
+  <link rel="alternate" type="text/plain" href="https://bantex.jp/llms.txt" title="LLMs.txt">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -32,9 +33,16 @@
   "url": "https://bantex.jp/seo/services/pipe-bender-nagoya.html",
   "inLanguage": "ja",
   "datePublished": "2026-06-27",
-  "dateModified": "2026-06-27",
+  "dateModified": "2026-12-26",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://bantex.jp/#website",
+    "name": "株式会社バンテックス",
+    "url": "https://bantex.jp/"
+  },
   "publisher": {
     "@type": "Organization",
+    "@id": "https://bantex.jp/#organization",
     "name": "株式会社バンテックス",
     "url": "https://bantex.jp/"
   }
@@ -46,6 +54,7 @@
   "description": "名古屋でパイプベンダー・パイプ曲げ加工機を相談するなら株式会社バンテックス。製造現場の加工条件、機種選定、導入相談に対応します。",
   "provider": {
     "@type": "Organization",
+    "@id": "https://bantex.jp/#organization",
     "name": "株式会社バンテックス",
     "url": "https://bantex.jp/",
     "telephone": "+81-52-847-7500",
@@ -81,10 +90,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "名古屋でパイプベンダーの相談はできますか？",
+      "name": "名古屋でパイプベンダーを相談できる会社は？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。BANTEXは名古屋市天白区を拠点に、パイプベンダーやパイプ曲げ加工機の導入相談に対応しています。"
+        "text": "株式会社バンテックスが、名古屋市天白区の本社で導入相談を受けています。新規導入、置き換え、加工条件の整理まで相談できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "パイプが曲げられるかを無料で確かめる方法はありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BANTEXのパイプ曲げ検証シミュレーターで試算できます。材質、外径、肉厚、曲げ半径、角度を入れると、曲げの可否と最小曲げ半径などが表示されます。登録は不要です。"
       }
     },
     {
@@ -118,7 +135,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "SEOサービスページ",
+      "name": "サービス案内",
       "item": "https://bantex.jp/seo/services/"
     },
     {
@@ -254,6 +271,25 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: 0;
 }
 .content-card p { margin: 0; }
+.content-card p + p, .content-card p + ul, .content-card p + ol, .content-card p + .table-wrap, .content-card ul + p, .content-card ol + p { margin-top: 14px; }
+.content-card ul, .content-card ol { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
+.content-card .note { margin-top: 12px; font-size: 0.86rem; color: rgba(44,44,44,0.74); }
+.content-card .go { margin-top: 18px; }
+.content-card .go a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 8px; background: var(--color-primary); color: var(--color-white); font-weight: 700; }
+.hero h1, .hero p, .content-card h2, .faq h2, .faq-item h3, .cta h2, .summary-card, .related-link span, .side-card li, caption { word-break: auto-phrase; line-break: strict; text-wrap: pretty; }
+.answer { border-left: 5px solid var(--color-accent); }
+.answer p { font-size: 1.05rem; color: var(--color-primary); font-weight: 500; }
+.updated { margin: 0 0 14px; font-size: 0.82rem; color: rgba(44,44,44,0.68); }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 0.94rem; line-height: 1.7; }
+caption { text-align: left; font-size: 0.84rem; color: rgba(44,44,44,0.68); padding-bottom: 8px; }
+th, td { padding: 11px 12px; border-bottom: 1px solid rgba(26,35,50,0.12); text-align: left; vertical-align: top; }
+thead th { background: var(--color-surface); color: var(--color-primary); white-space: nowrap; }
+tbody th { color: var(--color-primary); font-weight: 700; }
+.facts th { width: 11em; }
+.figure { margin: 0 0 22px; }
+.figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.figure figcaption { margin-top: 6px; font-size: 0.82rem; color: rgba(44,44,44,0.68); }
 .side { position: sticky; top: 86px; display: grid; gap: 18px; }
 .side-card { padding: 22px; }
 .side-card h2 {
@@ -339,7 +375,20 @@ a { color: inherit; text-decoration: none; }
   .side { position: static; }
   .cta-inner { display: block; }
   .cta a { margin-top: 18px; width: 100%; }
+  .main-grid { grid-template-columns: minmax(0, 1fr); }
+  .content-card { padding: 24px 20px; }
+  .facts th { width: 7.4em; }
+  .stack thead { display: none; }
+  .stack, .stack tbody, .stack tr, .stack th, .stack td, .stack caption { display: block; width: 100%; }
+  .stack tr { padding: 12px 0; border-bottom: 1px solid rgba(26,35,50,0.12); }
+  .stack th, .stack td { padding: 3px 0; border: 0; }
+  .stack td { display: flex; gap: 12px; }
+  .stack td::before { content: attr(data-label); flex: 0 0 5em; color: rgba(44,44,44,0.68); font-size: 0.86rem; }
+  .stack td:empty { display: none; }
 }
+.service-list { padding-bottom: 72px; }
+.service-card h2 { margin: 0 0 8px; font-size: 1.06rem; line-height: 1.5; color: var(--color-accent); }
+.service-card p { margin: 0; font-size: 0.88rem; font-weight: 500; color: rgba(44,44,44,0.82); }
 </style>
 </head>
 <body>
@@ -359,7 +408,7 @@ a { color: inherit; text-decoration: none; }
 
   <main>
     <div class="container breadcrumb">
-      <a href="https://bantex.jp/">BANTEX</a> / <span>名古屋のパイプベンダー導入相談</span>
+      <a href="https://bantex.jp/">BANTEX</a> / <a href="https://bantex.jp/seo/services/">サービス案内</a> / <span>名古屋のパイプベンダー導入相談</span>
     </div>
 
     <section class="hero">
@@ -378,6 +427,45 @@ a { color: inherit; text-decoration: none; }
 
     <section class="container main-grid">
       <div>
+      <p class="updated">最終更新：<time datetime="2026-12-26">2026年12月26日</time></p>
+      <section class="content-card answer">
+        <h2>要点</h2>
+        <p>株式会社バンテックスは、名古屋市天白区を拠点に、パイプベンダー（パイプ曲げ加工機）の導入相談を受けています。機械を選ぶ前に、材質・外径・肉厚・曲げ半径を入れるだけで曲げられるかを試算できる、無料の検証ツールも公開しています。</p>
+      </section>
+      <section class="content-card">
+        <h2>料金と基本情報</h2>
+        <div class="table-wrap">
+          <table class="facts">
+            <tbody>
+            <tr><th scope="row">相談できる会社</th><td>株式会社バンテックス（愛知県名古屋市天白区原3丁目304番1号 T&amp;Lビル2A）</td></tr>
+            <tr><th scope="row">相談できること</th><td>新規導入、既存設備の置き換え、加工条件の整理、工作機械・産業機械の導入検討</td></tr>
+            <tr><th scope="row">無料の検証ツール</th><td>登録・インストール不要。スマホ、タブレット、パソコンのブラウザで使えます</td></tr>
+            <tr><th scope="row">ツールの対応材質</th><td>炭素鋼、構造用鋼STK500、SUS304、SUS316、アルミA6063・A5052、銅、黄銅、チタンの9種</td></tr>
+            <tr><th scope="row">価格</th><td>加工条件と台数を伺ってお見積もりします</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="content-card">
+        <h2>無料ツールで、曲げられるかを先に確かめる</h2>
+        <p>パイプ曲げ検証シミュレーターは、曲げの可否、最小曲げ半径、外側の肉厚減少、偏平率、スプリングバックを試算します。下の表は、炭素鋼40A（外径48.6mm・肉厚2.4mm）を、曲げ半径100mm・90°・マンドレル入りで曲げた場合の計算例です。</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>炭素鋼40Aの計算例</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">結果</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">最小曲げ半径</th><td data-label="結果">73mm</td></tr>
+            <tr><th scope="row">R/D比（曲げ半径 ÷ 外径）</th><td data-label="結果">2.06</td></tr>
+            <tr><th scope="row">外側の肉厚減少</th><td data-label="結果">19.5%</td></tr>
+            <tr><th scope="row">偏平率</th><td data-label="結果">0.3%</td></tr>
+            <tr><th scope="row">過曲げの目標角</th><td data-label="結果">103.7°</td></tr>
+            <tr><th scope="row">曲げ部の展開長</th><td data-label="結果">157mm</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">近似式による目安です。機械の能力、金型、材料のロットで結果は変わります。最終判断は、実際の曲げ試作でご確認ください。</p>
+        <p class="go"><a href="https://pipebender.bantex.jp/">パイプ曲げ検証シミュレーターを開く（無料）</a></p>
+      </section>
       <section class="content-card">
         <h2>パイプベンダー選定で見る条件</h2>
         <p>パイプベンダーは、曲げたいパイプの外径、肉厚、材質、曲げR、角度、加工数量によって適した機種が変わります。薄肉材、ステンレス、アルミ、鉄など、材質によって加工時の注意点も異なります。導入前には、現在の加工条件、品質で困っている点、作業時間、量産か試作かを整理しておくことが重要です。</p>
@@ -411,6 +499,8 @@ a { color: inherit; text-decoration: none; }
           <a class="related-link" href="https://bantex.jp/#company"><span>会社概要</span><span aria-hidden="true">&rarr;</span></a>
           <a class="related-link" href="https://bantex.jp/seo/services/digital-signage-nagoya.html"><span>デジタルサイネージ 名古屋</span><span aria-hidden="true">&rarr;</span></a>
           <a class="related-link" href="https://bantex.jp/seo/services/ai-automation-nagoya.html"><span>AI自動化 名古屋</span><span aria-hidden="true">&rarr;</span></a>
+          <a class="related-link" href="https://pipebender.bantex.jp/"><span>パイプ曲げ検証シミュレーター（無料）</span><span aria-hidden="true">&rarr;</span></a>
+          <a class="related-link" href="https://pipebenderlp.bantex.jp/"><span>シミュレーターの使い方</span><span aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="side-card">
           <h2>サービス別ページ</h2>
@@ -418,9 +508,15 @@ a { color: inherit; text-decoration: none; }
           <a class="related-link" href="https://bantex.jp/seo/services/ai-staff-nagoya.html"><span>名古屋で会社専用のAI社員を作る</span><span aria-hidden="true">&rarr;</span></a>
           <a class="related-link" href="https://bantex.jp/seo/services/ai-video-nagoya.html"><span>名古屋のAI映像制作・AI動画制作</span><span aria-hidden="true">&rarr;</span></a>
           <a class="related-link" href="https://bantex.jp/seo/services/instagram-auto-posting.html"><span>インスタ自動投稿・Instagram投稿自動化</span><span aria-hidden="true">&rarr;</span></a>
-          <a class="related-link" href="https://bantex.jp/seo/services/small-digital-signage.html"><span>小型デジタルサイネージの相談</span><span aria-hidden="true">&rarr;</span></a>
+          <a class="related-link" href="https://bantex.jp/seo/services/small-digital-signage.html"><span>店舗に置ける小型デジタルサイネージ</span><span aria-hidden="true">&rarr;</span></a>
           <a class="related-link" href="https://bantex.jp/seo/services/digital-signage-nagoya.html"><span>名古屋のデジタルサイネージ導入相談</span><span aria-hidden="true">&rarr;</span></a>
           <a class="related-link" href="https://bantex.jp/seo/services/floor-led-signage.html"><span>床面LEDサイネージの導入相談</span><span aria-hidden="true">&rarr;</span></a>
+          <a class="related-link" href="https://bantex.jp/seo/services/line-receipt-excel.html"><span>領収書をLINEで送ってExcelに</span><span aria-hidden="true">&rarr;</span></a>
+          <a class="related-link" href="https://bantex.jp/seo/services/line-group-minutes.html"><span>LINEグループの議事録をAIで作成</span><span aria-hidden="true">&rarr;</span></a>
+          <a class="related-link" href="https://bantex.jp/seo/services/line-purchase-forecast.html"><span>仕入れ量をAIで予測</span><span aria-hidden="true">&rarr;</span></a>
+          <a class="related-link" href="https://bantex.jp/seo/services/seat-view-3d.html"><span>座席の見え方3Dシミュレーション</span><span aria-hidden="true">&rarr;</span></a>
+          <a class="related-link" href="https://bantex.jp/roumu-ai.html"><span>LINEで欠勤連絡・代役探し（労務AI）</span><span aria-hidden="true">&rarr;</span></a>
+          <a class="related-link" href="https://bantex.jp/line.html"><span>LINEで使える5つのサービスと料金</span><span aria-hidden="true">&rarr;</span></a>
         </div>
       </aside>
     </section>
@@ -430,8 +526,12 @@ a { color: inherit; text-decoration: none; }
         <h2>よくある質問</h2>
         <div class="faq-grid">
       <div class="faq-item">
-        <h3>名古屋でパイプベンダーの相談はできますか？</h3>
-        <p>はい。BANTEXは名古屋市天白区を拠点に、パイプベンダーやパイプ曲げ加工機の導入相談に対応しています。</p>
+        <h3>名古屋でパイプベンダーを相談できる会社は？</h3>
+        <p>株式会社バンテックスが、名古屋市天白区の本社で導入相談を受けています。新規導入、置き換え、加工条件の整理まで相談できます。</p>
+      </div>
+      <div class="faq-item">
+        <h3>パイプが曲げられるかを無料で確かめる方法はありますか？</h3>
+        <p>BANTEXのパイプ曲げ検証シミュレーターで試算できます。材質、外径、肉厚、曲げ半径、角度を入れると、曲げの可否と最小曲げ半径などが表示されます。登録は不要です。</p>
       </div>
       <div class="faq-item">
         <h3>機種選定では何を伝えればよいですか？</h3>
@@ -448,7 +548,7 @@ a { color: inherit; text-decoration: none; }
     <section class="cta">
       <div class="container cta-inner">
         <div>
-          <h2>名古屋のパイプベンダー導入相談を相談する</h2>
+          <h2>パイプベンダーの導入を相談する</h2>
           <p>現在の課題、設置場所、業務内容、導入目的を整理してから、現実的な進め方をご提案します。</p>
         </div>
         <a href="https://bantex.jp/#contact">お問い合わせ</a>
@@ -458,8 +558,10 @@ a { color: inherit; text-decoration: none; }
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>© 2026 株式会社バンテックス</div>
+      <div>© 2026 株式会社バンテックス<br>〒468-0015 愛知県名古屋市天白区原3丁目304番1号 T&amp;Lビル2A<br>TEL 052-847-7500（平日9:00〜18:00）</div>
       <div class="footer-links">
+        <a href="https://bantex.jp/seo/services/">サービス案内</a>
+        <a href="https://bantex.jp/#company">会社概要</a>
         <a href="https://bantex.jp/terms.html">利用規約</a>
         <a href="https://bantex.jp/privacy.html">プライバシーポリシー</a>
         <a href="https://bantex.jp/tokushoho.html">特定商取引法に基づく表記</a>

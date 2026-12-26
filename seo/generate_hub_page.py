@@ -260,7 +260,7 @@ def generate():
         <nav class="primary-nav">
           <ul>
             <li><a href="https://bantex.jp/">トップ</a></li>
-            <li><a href="https://bantex.jp/ai-services.html">AIサービス</a></li>
+            <li><a href="https://bantex.jp/#services">AIサービス</a></li>
             <li><a href="https://bantex.jp/#contact">お問い合わせ</a></li>
           </ul>
         </nav>
@@ -271,7 +271,7 @@ def generate():
   <div class="container">
     <nav class="breadcrumb">
       <a href="https://bantex.jp/">トップ</a> &gt;
-      <a href="https://bantex.jp/ai-services.html">AIサービス</a> &gt;
+      <a href="https://bantex.jp/#services">AIサービス</a> &gt;
       業種別AIサービス活用ガイド
     </nav>
   </div>
@@ -307,7 +307,7 @@ def generate():
     <div class="container">
       <nav class="footer-nav">
         <a href="https://bantex.jp/">トップ</a>
-        <a href="https://bantex.jp/ai-services.html">AIサービス</a>
+        <a href="https://bantex.jp/#services">AIサービス</a>
         <a href="https://bantex.jp/privacy.html">プライバシーポリシー</a>
         <a href="https://bantex.jp/terms.html">利用規約</a>
       </nav>

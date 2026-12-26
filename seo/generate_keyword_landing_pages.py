@@ -13,6 +13,8 @@ import json
 import re
 from pathlib import Path
 
+from service_details import CARD_NOTES, DETAILS, NEW_PAGES, UPDATED
+
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_DIR = ROOT / "seo" / "services"
@@ -51,7 +53,7 @@ PAGES = [
             },
             {
                 "heading": "進め方",
-                "body": "まずは現在の業務と、AI化したい作業の頻度を確認します。次に、AIで自動化する範囲、人が確認する範囲、失敗時の戻し方を決めます。そのうえで、小さなテスト運用を行い、回答品質や作業時間の削減効果を見てから本運用へ進めます。検索順位を狙うSEOのように、AI自動化も一度作って終わりではなく、運用データを見ながら改善していく形が現実的です。",
+                "body": "まずは現在の業務と、AI化したい作業の頻度を確認します。次に、AIで自動化する範囲、人が確認する範囲、失敗時の戻し方を決めます。そのうえで、小さなテスト運用を行い、回答品質や作業時間の削減効果を見てから本運用へ進めます。AI自動化は一度作って終わりではなく、運用データを見ながら改善していく形が現実的です。",
             },
         ],
         "fit": [
@@ -61,7 +63,7 @@ PAGES = [
         ],
         "links": [
             ("AIサービス一覧", "https://bantex.jp/#services"),
-            ("LINEを使った4つの業務改善例", "https://bantex.jp/line.html"),
+            ("LINEを使った5つの業務改善例", "https://bantex.jp/line.html"),
             ("AI社員 名古屋", "https://bantex.jp/seo/services/ai-staff-nagoya.html"),
             ("AI映像制作 名古屋", "https://bantex.jp/seo/services/ai-video-nagoya.html"),
             ("インスタ 自動投稿", "https://bantex.jp/seo/services/instagram-auto-posting.html"),
@@ -419,7 +421,7 @@ PAGES = [
         ],
         "links": [
             ("お問い合わせ", "https://bantex.jp/#contact"),
-            ("会社概要", "https://bantex.jp/#about"),
+            ("会社概要", "https://bantex.jp/#company"),
             ("デジタルサイネージ 名古屋", "https://bantex.jp/seo/services/digital-signage-nagoya.html"),
             ("AI自動化 名古屋", "https://bantex.jp/seo/services/ai-automation-nagoya.html"),
         ],
@@ -431,6 +433,33 @@ PAGES = [
         "service_type": "パイプベンダー導入支援",
     },
 ]
+
+
+ORG_ID = "https://bantex.jp/#organization"
+OG_IMAGE = "https://bantex.jp/assets/generated/bantex-hero-command-desktop.jpg"
+# このプログラムの外で作っているサービスのページ。一覧と各ページの横の案内に出す
+OUTSIDE_PAGES = [
+    {"h1": "LINEで欠勤連絡・代役探し・勤怠管理", "nav": "LINEで欠勤連絡・代役探し（労務AI）", "label": "労務AI", "url": "https://bantex.jp/roumu-ai.html", "description": "株式会社バンテックスの労務AI。LINEでの休みの相談、代役の募集、打刻の確認と月報の例を紹介します。"},
+    {"h1": "LINEで使える5つの業務アプリと料金", "nav": "LINEで使える5つのサービスと料金", "label": "LINE × AI", "url": "https://bantex.jp/line.html", "description": "Instagram投稿、領収書のExcel化、仕入れ予測、グループ議事録、労務AI。LINEで使える5つのサービスの画面例と料金です。"},
+]
+
+
+def merge(page: dict) -> dict:
+    """元のページに service_details.py の中身を足す。もとの文章は消さない"""
+    d = DETAILS.get(page["slug"], {})
+    out = {**page, **{k: v for k, v in d.items() if k not in ("sections", "faqs", "links", "faqs_drop")}}
+    out["sections"] = d.get("sections", []) + page["sections"]
+    out["faqs"] = d.get("faqs", []) + [f for f in page["faqs"] if f[0] not in d.get("faqs_drop", [])]
+    seen = {href for _, href in page["links"]}
+    out["links"] = page["links"] + [(label, href) for label, href in d.get("links", []) if href not in seen]
+    if d:
+        out["date_modified"] = UPDATED
+    elif "date_published" in page:
+        out.setdefault("date_modified", page["date_published"])
+    return out
+
+
+PAGES = [merge(page) for page in PAGES + NEW_PAGES]
 
 
 CSS = """
@@ -558,6 +587,25 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: 0;
 }
 .content-card p { margin: 0; }
+.content-card p + p, .content-card p + ul, .content-card p + ol, .content-card p + .table-wrap, .content-card ul + p, .content-card ol + p { margin-top: 14px; }
+.content-card ul, .content-card ol { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
+.content-card .note { margin-top: 12px; font-size: 0.86rem; color: rgba(44,44,44,0.74); }
+.content-card .go { margin-top: 18px; }
+.content-card .go a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 8px; background: var(--color-primary); color: var(--color-white); font-weight: 700; }
+.hero h1, .hero p, .content-card h2, .faq h2, .faq-item h3, .cta h2, .summary-card, .related-link span, .side-card li, caption { word-break: auto-phrase; line-break: strict; text-wrap: pretty; }
+.answer { border-left: 5px solid var(--color-accent); }
+.answer p { font-size: 1.05rem; color: var(--color-primary); font-weight: 500; }
+.updated { margin: 0 0 14px; font-size: 0.82rem; color: rgba(44,44,44,0.68); }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 0.94rem; line-height: 1.7; }
+caption { text-align: left; font-size: 0.84rem; color: rgba(44,44,44,0.68); padding-bottom: 8px; }
+th, td { padding: 11px 12px; border-bottom: 1px solid rgba(26,35,50,0.12); text-align: left; vertical-align: top; }
+thead th { background: var(--color-surface); color: var(--color-primary); white-space: nowrap; }
+tbody th { color: var(--color-primary); font-weight: 700; }
+.facts th { width: 11em; }
+.figure { margin: 0 0 22px; }
+.figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.figure figcaption { margin-top: 6px; font-size: 0.82rem; color: rgba(44,44,44,0.68); }
 .side { position: sticky; top: 86px; display: grid; gap: 18px; }
 .side-card { padding: 22px; }
 .side-card h2 {
@@ -643,7 +691,20 @@ a { color: inherit; text-decoration: none; }
   .side { position: static; }
   .cta-inner { display: block; }
   .cta a { margin-top: 18px; width: 100%; }
+  .main-grid { grid-template-columns: minmax(0, 1fr); }
+  .content-card { padding: 24px 20px; }
+  .facts th { width: 7.4em; }
+  .stack thead { display: none; }
+  .stack, .stack tbody, .stack tr, .stack th, .stack td, .stack caption { display: block; width: 100%; }
+  .stack tr { padding: 12px 0; border-bottom: 1px solid rgba(26,35,50,0.12); }
+  .stack th, .stack td { padding: 3px 0; border: 0; }
+  .stack td { display: flex; gap: 12px; }
+  .stack td::before { content: attr(data-label); flex: 0 0 5em; color: rgba(44,44,44,0.68); font-size: 0.86rem; }
+  .stack td:empty { display: none; }
 }
+.service-list { padding-bottom: 72px; }
+.service-card h2 { margin: 0 0 8px; font-size: 1.06rem; line-height: 1.5; color: var(--color-accent); }
+.service-card p { margin: 0; font-size: 0.88rem; font-weight: 500; color: rgba(44,44,44,0.82); }
 """
 
 
@@ -659,27 +720,100 @@ def absolute_url(slug: str) -> str:
     return f"{BASE_URL}/{slug}.html"
 
 
+def render_table(table: dict) -> str:
+    head = "".join(f"<th scope=\"col\">{esc(cell)}</th>" for cell in table["head"])
+    rows = "\n".join(
+        "            <tr>" + "".join(f"<th scope=\"row\">{esc(cell)}</th>" if i == 0 else f"<td data-label=\"{esc(table['head'][i])}\">{esc(cell)}</td>" for i, cell in enumerate(row)) + "</tr>"
+        for row in table["rows"]
+    )
+    stack = " stack" if len(table["head"]) > 2 else ""
+    return f"""        <div class=\"table-wrap\">
+          <table class=\"data-table{stack}\">
+            <caption>{esc(table["caption"])}</caption>
+            <thead><tr>{head}</tr></thead>
+            <tbody>
+{rows}
+            </tbody>
+          </table>
+        </div>"""
+
+
+def render_section(section: dict) -> str:
+    parts = [f"        <h2>{esc(section['heading'])}</h2>"]
+    if section.get("body"):
+        parts.append(f"        <p>{esc(section['body'])}</p>")
+    for key, tag in (("list", "ul"), ("steps", "ol")):
+        if section.get(key):
+            parts.append(f"        <{tag}>" + "".join(f"<li>{esc(item)}</li>" for item in section[key]) + f"</{tag}>")
+    if section.get("table"):
+        parts.append(render_table(section["table"]))
+    if section.get("note"):
+        parts.append(f"        <p class=\"note\">{esc(section['note'])}</p>")
+    if section.get("link"):
+        label, href = section["link"]
+        parts.append(f"        <p class=\"go\"><a href=\"{esc(href)}\">{esc(label)}</a></p>")
+    return "      <section class=\"content-card\">\n" + "\n".join(parts) + "\n      </section>"
+
+
+def render_top(page: dict) -> str:
+    """最初に読む答えと、料金・仕様の表"""
+    if not page.get("answer"):
+        return ""
+    year, month, day = (int(n) for n in page["date_modified"].split("-"))
+    rows = "\n".join(f"            <tr><th scope=\"row\">{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in page["facts"])
+    note = f"\n        <p class=\"note\">{esc(page['facts_note'])}</p>" if page.get("facts_note") else ""
+    figure = ""
+    if page.get("image"):
+        src, width, height, alt = page["image"]
+        figure = f"""
+      <figure class=\"figure\"><img src=\"https://bantex.jp/{src}\" width=\"{width}\" height=\"{height}\" alt=\"{esc(alt)}\" loading=\"lazy\" decoding=\"async\"></figure>"""
+    return f"""      <p class=\"updated\">最終更新：<time datetime=\"{page['date_modified']}\">{year}年{month}月{day}日</time></p>
+      <section class=\"content-card answer\">
+        <h2>要点</h2>
+        <p>{esc(page["answer"])}</p>
+      </section>{figure}
+      <section class=\"content-card\">
+        <h2>料金と基本情報</h2>
+        <div class=\"table-wrap\">
+          <table class=\"facts\">
+            <tbody>
+{rows}
+            </tbody>
+          </table>
+        </div>{note}
+      </section>
+"""
+
+
+def offers(page: dict) -> list[dict]:
+    out = []
+    for name, price, taxed in page.get("offers", []):
+        out.append({"@type": "Offer", "name": f"{name} 月額料金", "url": absolute_url(page["slug"]), "priceCurrency": "JPY", "price": price,
+                    "priceSpecification": {"@type": "UnitPriceSpecification", "priceCurrency": "JPY", "price": price, "valueAddedTaxIncluded": taxed,
+                                           "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}}})
+    for name, price in page.get("offers_once", []):
+        out.append({"@type": "Offer", "name": name, "url": absolute_url(page["slug"]), "priceCurrency": "JPY", "price": price,
+                    "priceSpecification": {"@type": "PriceSpecification", "priceCurrency": "JPY", "price": price, "valueAddedTaxIncluded": True}})
+    return out
+
+
 def render_page(page: dict, all_pages: list[dict]) -> str:
     url = absolute_url(page["slug"])
+    og_image = f"https://bantex.jp/{page['image'][0]}" if page.get("image") and page["image"][0].endswith(".jpg") else OG_IMAGE
     social_description = page.get("social_description", page["description"])
     summary_html = "\n".join(f"      <div class=\"summary-card\">{esc(item)}</div>" for item in page["summary"])
-    sections_html = "\n".join(
-        f"""      <section class=\"content-card\">
-        <h2>{esc(section["heading"])}</h2>
-        <p>{esc(section["body"])}</p>
-      </section>"""
-        for section in page["sections"]
-    )
+    sections_html = "\n".join(render_section(section) for section in page["sections"])
     fit_html = "\n".join(f"          <li>{esc(item)}</li>" for item in page["fit"])
     links_html = "\n".join(
         f"          <a class=\"related-link\" href=\"{esc(href)}\"><span>{esc(label)}</span><span aria-hidden=\"true\">&rarr;</span></a>"
         for label, href in page["links"]
     )
     all_pages_links = "\n".join(
-        f"          <a class=\"related-link\" href=\"{absolute_url(other['slug'])}\"><span>{esc(other['h1'])}</span><span aria-hidden=\"true\">&rarr;</span></a>"
+        f"          <a class=\"related-link\" href=\"{absolute_url(other['slug'])}\"><span>{esc(other.get('nav', other['h1']))}</span><span aria-hidden=\"true\">&rarr;</span></a>"
         for other in all_pages
         if other["slug"] != page["slug"]
     )
+    all_pages_links += "".join(f"\n          <a class=\"related-link\" href=\"{other['url']}\"><span>{esc(other['nav'])}</span><span aria-hidden=\"true\">&rarr;</span></a>" for other in OUTSIDE_PAGES)
     faq_html = "\n".join(
         f"""      <div class=\"faq-item\">
         <h3>{esc(q)}</h3>
@@ -696,10 +830,12 @@ def render_page(page: dict, all_pages: list[dict]) -> str:
         "description": page["description"],
         "url": url,
         "inLanguage": "ja",
-        "datePublished": TODAY,
+        "datePublished": page.get("date_published", TODAY),
         "dateModified": page.get("date_modified", TODAY),
+        "isPartOf": {"@type": "WebSite", "@id": "https://bantex.jp/#website", "name": "株式会社バンテックス", "url": "https://bantex.jp/"},
         "publisher": {
             "@type": "Organization",
+            "@id": ORG_ID,
             "name": "株式会社バンテックス",
             "url": "https://bantex.jp/",
         },
@@ -711,6 +847,7 @@ def render_page(page: dict, all_pages: list[dict]) -> str:
         "description": page["description"],
         "provider": {
             "@type": "Organization",
+            "@id": ORG_ID,
             "name": "株式会社バンテックス",
             "url": "https://bantex.jp/",
             "telephone": "+81-52-847-7500",
@@ -731,6 +868,8 @@ def render_page(page: dict, all_pages: list[dict]) -> str:
         "url": url,
         "keywords": page["keywords"],
     }
+    if offers(page):
+        service_jsonld["offers"] = offers(page)
     faq_jsonld = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -748,7 +887,7 @@ def render_page(page: dict, all_pages: list[dict]) -> str:
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "BANTEX", "item": "https://bantex.jp/"},
-            {"@type": "ListItem", "position": 2, "name": "SEOサービスページ", "item": "https://bantex.jp/seo/services/"},
+            {"@type": "ListItem", "position": 2, "name": "サービス案内", "item": "https://bantex.jp/seo/services/"},
             {"@type": "ListItem", "position": 3, "name": page["h1"], "item": url},
         ],
     }
@@ -768,13 +907,14 @@ def render_page(page: dict, all_pages: list[dict]) -> str:
   <meta property=\"og:url\" content=\"{url}\">
   <meta property=\"og:title\" content=\"{esc(page["title"])}\">
   <meta property=\"og:description\" content=\"{esc(social_description)}\">
-  <meta property=\"og:image\" content=\"https://bantex.jp/assets/generated/bantex-hero-command-desktop.jpg\">
+  <meta property=\"og:image\" content=\"{og_image}\">
   <meta property=\"og:site_name\" content=\"株式会社バンテックス\">
   <meta property=\"og:locale\" content=\"ja_JP\">
   <meta name=\"twitter:card\" content=\"summary_large_image\">
   <meta name=\"twitter:title\" content=\"{esc(page["title"])}\">
   <meta name=\"twitter:description\" content=\"{esc(social_description)}\">
-  <meta name=\"twitter:image\" content=\"https://bantex.jp/assets/generated/bantex-hero-command-desktop.jpg\">
+  <meta name=\"twitter:image\" content=\"{og_image}\">
+  <link rel=\"alternate\" type=\"text/plain\" href=\"https://bantex.jp/llms.txt\" title=\"LLMs.txt\">
   <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">
   <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>
   <link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap\" rel=\"stylesheet\">
@@ -801,7 +941,7 @@ def render_page(page: dict, all_pages: list[dict]) -> str:
 
   <main>
     <div class=\"container breadcrumb\">
-      <a href=\"https://bantex.jp/\">BANTEX</a> / <span>{esc(page["h1"])}</span>
+      <a href=\"https://bantex.jp/\">BANTEX</a> / <a href=\"https://bantex.jp/seo/services/\">サービス案内</a> / <span>{esc(page.get("nav", page["h1"]))}</span>
     </div>
 
     <section class=\"hero\">
@@ -818,7 +958,7 @@ def render_page(page: dict, all_pages: list[dict]) -> str:
 
     <section class=\"container main-grid\">
       <div>
-{sections_html}
+{render_top(page)}{sections_html}
       </div>
       <aside class=\"side\" aria-label=\"関連情報\">
         <div class=\"side-card\">
@@ -850,7 +990,7 @@ def render_page(page: dict, all_pages: list[dict]) -> str:
     <section class=\"cta\">
       <div class=\"container cta-inner\">
         <div>
-          <h2>{esc(page["h1"])}を相談する</h2>
+          <h2>{esc(page.get("cta", page["h1"] + "を相談する"))}</h2>
           <p>現在の課題、設置場所、業務内容、導入目的を整理してから、現実的な進め方をご提案します。</p>
         </div>
         <a href=\"https://bantex.jp/#contact\">お問い合わせ</a>
@@ -860,8 +1000,10 @@ def render_page(page: dict, all_pages: list[dict]) -> str:
 
   <footer class=\"site-footer\">
     <div class=\"container footer-inner\">
-      <div>© 2026 株式会社バンテックス</div>
+      <div>© 2026 株式会社バンテックス<br>〒468-0015 愛知県名古屋市天白区原3丁目304番1号 T&amp;Lビル2A<br>TEL 052-847-7500（平日9:00〜18:00）</div>
       <div class=\"footer-links\">
+        <a href=\"https://bantex.jp/seo/services/\">サービス案内</a>
+        <a href=\"https://bantex.jp/#company\">会社概要</a>
         <a href=\"https://bantex.jp/terms.html\">利用規約</a>
         <a href=\"https://bantex.jp/privacy.html\">プライバシーポリシー</a>
         <a href=\"https://bantex.jp/tokushoho.html\">特定商取引法に基づく表記</a>
@@ -876,16 +1018,18 @@ def render_page(page: dict, all_pages: list[dict]) -> str:
 def render_index(all_pages: list[dict]) -> str:
     url = "https://bantex.jp/seo/services/"
     cards = "\n".join(
-        f"""      <a class=\"summary-card\" href=\"{absolute_url(page['slug'])}\">
-        <span>{esc(page['label'])}</span><br>
-        {esc(page['h1'])}
+        f"""      <a class=\"summary-card service-card\" href=\"{page.get('url') or absolute_url(page['slug'])}\">
+        <h2>{esc(page.get('nav', page['h1']))}</h2>
+        <p>{esc(CARD_NOTES[page.get('slug') or page['url'].rsplit('/', 1)[1]])}</p>
       </a>"""
-        for page in all_pages
+        for page in all_pages + OUTSIDE_PAGES
     )
+    title = "サービス案内と料金 | AI自動化・サイネージ・パイプベンダー | 株式会社バンテックス"
+    description = "株式会社バンテックスのサービス案内。AI自動化、AI社員、AI映像制作、Instagram自動投稿、領収書のExcel化、LINEグループの議事録、仕入れ予測、デジタルサイネージ、床面LED、パイプベンダー、3D座席ビューワーの内容と料金をまとめています。"
     item_list_jsonld = {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        "name": "BANTEX サービス別SEOページ",
+        "name": "株式会社バンテックスのサービス案内",
         "url": url,
         "itemListElement": [
             {
@@ -899,6 +1043,10 @@ def render_index(all_pages: list[dict]) -> str:
                 },
             }
             for index, page in enumerate(all_pages, start=1)
+        ]
+        + [
+            {"@type": "ListItem", "position": len(all_pages) + index, "item": {"@type": "WebPage", "name": page["h1"], "url": page["url"], "description": page["description"]}}
+            for index, page in enumerate(OUTSIDE_PAGES, start=1)
         ],
     }
     return f"""<!DOCTYPE html>
@@ -906,10 +1054,24 @@ def render_index(all_pages: list[dict]) -> str:
 <head>
   <meta charset=\"UTF-8\">
   <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
-  <title>サービス別SEOページ | AI自動化・サイネージ・パイプベンダー | 株式会社バンテックス</title>
-  <meta name=\"description\" content=\"株式会社バンテックスのサービス別SEOページ一覧。AI自動化 名古屋、AI社員 名古屋、AI映像制作 名古屋、インスタ 自動投稿、小型デジタルサイネージ、デジタルサイネージ 名古屋、床面LEDサイネージ、パイプベンダー 名古屋を整理しています。\">
+  <title>{title}</title>
+  <meta name=\"description\" content=\"{description}\">
   <meta name=\"robots\" content=\"index, follow\">
   <link rel=\"canonical\" href=\"{url}\">
+  <meta property=\"og:type\" content=\"website\">
+  <meta property=\"og:url\" content=\"{url}\">
+  <meta property=\"og:title\" content=\"{title}\">
+  <meta property=\"og:description\" content=\"{description}\">
+  <meta property=\"og:image\" content=\"{OG_IMAGE}\">
+  <meta property=\"og:image:width\" content=\"1500\">
+  <meta property=\"og:image:height\" content=\"843\">
+  <meta property=\"og:site_name\" content=\"株式会社バンテックス\">
+  <meta property=\"og:locale\" content=\"ja_JP\">
+  <meta name=\"twitter:card\" content=\"summary_large_image\">
+  <meta name=\"twitter:title\" content=\"{title}\">
+  <meta name=\"twitter:description\" content=\"{description}\">
+  <meta name=\"twitter:image\" content=\"{OG_IMAGE}\">
+  <link rel=\"alternate\" type=\"text/plain\" href=\"https://bantex.jp/llms.txt\" title=\"LLMs.txt\">
   <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">
   <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>
   <link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap\" rel=\"stylesheet\">
@@ -932,12 +1094,12 @@ def render_index(all_pages: list[dict]) -> str:
   <main>
     <section class=\"hero\">
       <div class=\"container\">
-        <span class=\"hero-label\">Keyword Guides</span>
-        <h1>サービス別SEOページ</h1>
-        <p>株式会社バンテックスが扱うAI自動化、AI社員、AI映像制作、インスタ自動投稿、デジタルサイネージ、床面LEDサイネージ、パイプベンダーについて、検索キーワード別に説明しています。</p>
+        <span class=\"hero-label\">Services</span>
+        <h1>サービス案内と料金</h1>
+        <p>株式会社バンテックスのサービスを、相談したい内容から選べます。それぞれのページに、料金、提供状況、よくある質問をまとめました。</p>
       </div>
     </section>
-    <section class=\"container summary-grid\" aria-label=\"サービス別ページ一覧\">
+    <section class=\"container summary-grid service-list\" aria-label=\"サービス一覧\">
 {cards}
     </section>
     <section class=\"cta\">
@@ -952,8 +1114,10 @@ def render_index(all_pages: list[dict]) -> str:
   </main>
   <footer class=\"site-footer\">
     <div class=\"container footer-inner\">
-      <div>© 2026 株式会社バンテックス</div>
+      <div>© 2026 株式会社バンテックス<br>〒468-0015 愛知県名古屋市天白区原3丁目304番1号 T&amp;Lビル2A<br>TEL 052-847-7500（平日9:00〜18:00）</div>
       <div class=\"footer-links\">
+        <a href=\"https://bantex.jp/seo/services/\">サービス案内</a>
+        <a href=\"https://bantex.jp/#company\">会社概要</a>
         <a href=\"https://bantex.jp/terms.html\">利用規約</a>
         <a href=\"https://bantex.jp/privacy.html\">プライバシーポリシー</a>
         <a href=\"https://bantex.jp/tokushoho.html\">特定商取引法に基づく表記</a>
@@ -984,6 +1148,7 @@ def upsert_sitemap() -> None:
     entries.extend((absolute_url(page["slug"]), "0.75", "monthly") for page in PAGES)
 
     page_dates = {absolute_url(page["slug"]): page.get("date_modified", TODAY) for page in PAGES}
+    page_dates.update({loc: UPDATED for loc in ("https://bantex.jp/", "https://bantex.jp/llms.txt", "https://bantex.jp/seo/services/")})
 
     for loc, priority, changefreq in entries:
         lastmod = page_dates.get(loc, TODAY)
