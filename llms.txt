@@ -17,7 +17,7 @@ Official LLM summary source: https://bantex.jp/llms.txt
 - [制服屋専用たぬきレジ](https://bantex.jp/tanuki-regi/) は、学校ごとに指定品を写真で選べる制服店向けiPad POSレジです。サイズ加算や１着ごとのネーム、控えの発行、売り場の補充、出張販売に対応。会員証・商品・注文・クーポンのQRを判別し、注文QRから前受金を引いた残金と未渡しの商品を確認できます。 [制服屋専用たぬきレジパンフレット（PDF・A4両面）](https://bantex.jp/tanuki-regi/guide.pdf)
 - AIサービス一覧（トップページ内）: https://bantex.jp/#services
 - [LINEで業務改善](https://bantex.jp/line.html) では、ココトモSNSのInstagram自動投稿と、導入相談受付中の領収書のExcel化・仕入れ予測・グループ議事録・労務AIを、画面例と料金で紹介しています。労務AIは税別、ほかの4サービスは税込です。
-- [労務AI](https://bantex.jp/roumu-ai.html) はLINEでの欠勤連絡、代役の募集、打刻確認、管理者向け月報を支援。導入相談受付中。初期設定費100,000円、月額は20人まで19,800円、50人まで29,800円、100人まで49,800円（すべて税別）。
+- [AI労務くん（労務AI）](https://bantex.jp/roumu-ai.html) は店頭iPadのタイムカードの試用画面、シフト予定表、スタッフのマイページ、勤務予定と実績の比較、給与概算の画面を紹介。LINEでの欠勤連絡、代役の募集、打刻確認、管理者向け月報を支援。導入相談受付中。初期設定費100,000円、月額は20人まで19,800円、50人まで29,800円、100人まで49,800円（すべて税別）。
 - BoatSim 競艇AI分析シミュレーター: https://bantex.jp/boatsim.html
 - ガチャ導入サポート（小さく始めるガチャ売場・おまかせスタート全部込み18万円（税別）から）: https://gacha.bantex.jp/
 - [サービス案内と料金の一覧](https://bantex.jp/seo/services/)
