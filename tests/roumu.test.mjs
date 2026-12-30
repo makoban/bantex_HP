@@ -39,3 +39,26 @@ test('The chapter player loads on demand, with fast-start mobile and desktop vid
   assert.ok(file.indexOf('moov')>0 && file.indexOf('moov')<file.indexOf('mdat'));
  }
 });
+
+test('Each timecard, roster, employee and attendance example has a real image and a usable default',()=>{
+ const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(new Set(ids).size,ids.length);
+ for(const id of ['timecard','schedule','staff','records','how','demo','check','report','price','contact','screen-viewer'])assert.ok(ids.includes(id),id);
+ assert.match(html,/店頭iPadの試用版/);
+ assert.match(html,/説明用の架空の例/);
+ const views=[...html.matchAll(/<button [^>]*data-view="([^"]+)"[^>]*>/g)];
+ assert.deepEqual(views.map(m=>m[1]),['keypad','arrival','working','break','finished','day','month','today','home','wish','mine','team','hours','payslips','ledger','gap']);
+ for(const [button] of views)assert.match(button,/data-alt="[^"]+"/);
+ const initial=views.filter(m=>m[0].includes('aria-pressed="true"')).map(m=>m[1]);
+ assert.deepEqual(initial,['working','day','home','ledger']);
+ for(const v of [...initial,'detail']){
+  assert.ok(html.includes('href="assets/roumu/views/'+v+'.webp"'));
+  assert.ok(html.includes('src="assets/roumu/views/'+v+'.webp"'));
+ }
+ for(const v of [...views.map(m=>m[1]),'detail']){
+  const bytes=readFileSync(new URL('../assets/roumu/views/'+v+'.webp',import.meta.url));
+  assert.equal(bytes.toString('ascii',0,4),'RIFF',v);
+  assert.equal(bytes.toString('ascii',8,12),'WEBP',v);
+  assert.equal(bytes.readUInt32LE(4)+8,bytes.length,v);
+ }
+});
