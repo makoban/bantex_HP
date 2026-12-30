@@ -47,10 +47,10 @@ test('Each timecard, roster, employee and attendance example has a real image an
  assert.match(html,/店頭iPadの試用版/);
  assert.match(html,/説明用の架空の例/);
  const views=[...html.matchAll(/<button [^>]*data-view="([^"]+)"[^>]*>/g)];
- assert.deepEqual(views.map(m=>m[1]),['keypad','arrival','working','break','finished','day','month','today','home','wish','mine','team','hours','payslips','ledger','gap']);
+ assert.deepEqual(views.map(m=>m[1]),['clock-in','keypad','arrival','working','break','finished','day','month','today','home','wish','mine','team','hours','payslips','ledger','gap']);
  for(const [button] of views)assert.match(button,/data-alt="[^"]+"/);
  const initial=views.filter(m=>m[0].includes('aria-pressed="true"')).map(m=>m[1]);
- assert.deepEqual(initial,['working','day','home','ledger']);
+ assert.deepEqual(initial,['clock-in','day','home','ledger']);
  for(const v of [...initial,'detail']){
   assert.ok(html.includes('href="assets/roumu/views/'+v+'.webp"'));
   assert.ok(html.includes('src="assets/roumu/views/'+v+'.webp"'));

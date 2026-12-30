@@ -8,10 +8,10 @@
 <link rel="canonical" href="https://bantex.jp/roumu-ai.html">
 <meta property="og:type" content="website"><meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="AI労務くん｜タイムカード・シフト予定表・LINEで勤怠管理｜BANTEX"><meta property="og:description" content="AI労務くんのタイムカード、シフト予定表、勤怠明細を画面で紹介。LINEでの欠勤連絡・代役探しから実働時間の集計、月報まで。初期設定費10万円、20人まで月額19,800円（いずれも税別）。">
-<meta property="og:url" content="https://bantex.jp/roumu-ai.html"><meta property="og:image" content="https://bantex.jp/assets/roumu/share.jpg?v=20261216-2">
+<meta property="og:url" content="https://bantex.jp/roumu-ai.html"><meta property="og:image" content="https://bantex.jp/assets/roumu/clock-in.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/roumu/page.css?v=20261230">
-<link rel="stylesheet" href="assets/roumu/screens.css">
+<link rel="stylesheet" href="assets/roumu/screens.css?v=20261230-photo">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"AI労務くん","alternateName":"労務AI","serviceType":"タイムカード・シフト管理・LINEを利用した勤怠管理支援","description":"AI労務くんのタイムカード、シフト予定表、勤怠明細を画面で紹介。LINEでの欠勤連絡・代役探しから実働時間の集計、月報まで。初期設定費10万円、20人まで月額19,800円（いずれも税別）。","provider":{"@type":"Organization","@id":"https://bantex.jp/#organization","name":"株式会社バンテックス","url":"https://bantex.jp/"},"offers":[{"@type":"Offer","name":"20人までの月額利用料","price":19800,"priceCurrency":"JPY","priceSpecification":{"@type":"UnitPriceSpecification","price":19800,"priceCurrency":"JPY","valueAddedTaxIncluded":false},"description":"初期設定費100,000円。表示金額はすべて税別。"},{"@type":"Offer","name":"50人までの月額利用料","price":29800,"priceCurrency":"JPY","priceSpecification":{"@type":"UnitPriceSpecification","price":29800,"priceCurrency":"JPY","valueAddedTaxIncluded":false},"description":"初期設定費100,000円。表示金額はすべて税別。"},{"@type":"Offer","name":"100人までの月額利用料","price":49800,"priceCurrency":"JPY","priceSpecification":{"@type":"UnitPriceSpecification","price":49800,"priceCurrency":"JPY","valueAddedTaxIncluded":false},"description":"初期設定費100,000円。表示金額はすべて税別。"}]}</script>
 <script src="assets/roumu/page.js?v=20261216-2" defer></script>
 <script src="assets/roumu/screens.js" defer></script>
@@ -34,24 +34,27 @@
 <div class="clock-copy">
 <p class="service-name"><svg class="ic" aria-hidden="true"><use href="#clock"></use></svg>シフト・勤怠管理サービス</p>
 <h1 id="clock-title"><span>タイムカードも、</span><span><em>AI労務くん</em>にお任せ。</span></h1>
+</div>
+<div class="clock-details">
 <p class="clock-intro">お店のiPadに自分の<span class="ph">3桁の番号</span>を入力。名前を確認して、<span class="ph">出勤・休憩・退勤</span>をタップで記録します。</p>
 <p class="clock-intro">店長は<span class="ph">シフト予定表</span>と打刻を見比べ、<span class="ph">打刻漏れ</span>や時間のずれを本人に<span class="ph">LINE</span>で確認できます。</p>
 <p class="cover-rate">20人まで 月額 <strong>19,800</strong> 円（税別）</p>
 <div class="cover-actions"><a class="btn" href="#schedule">シフト予定表を見る <svg class="ic" aria-hidden="true"><use href="#arr"></use></svg></a><a href="#price">料金を試算する</a></div>
 </div>
 <figure class="punch" data-gallery>
-<a class="tablet shot" href="assets/roumu/views/working.webp" data-open aria-label="タイムカードを拡大">
-<img src="assets/roumu/views/working.webp" width="2048" height="1536" alt="勤務中のタイムカード。12時、休憩に入るボタンと退勤するボタンが表示されています。" fetchpriority="high">
+<a class="tablet shot" href="assets/roumu/views/clock-in.webp" data-open aria-label="タイムカードを拡大">
+<img src="assets/roumu/views/clock-in.webp" width="1448" height="1086" alt="店頭のiPadで、スタッフが9時に「出勤する」をタップする様子" fetchpriority="high">
 </a>
 <div class="chooser punches" role="group" aria-label="打刻の場面を選ぶ">
+<button type="button" data-view="clock-in" aria-pressed="true" data-alt="店頭のiPadで、スタッフが9時に「出勤する」をタップする様子" data-note="お店のiPadで、朝9時に出勤の打刻。">使用例</button>
 <button type="button" data-view="keypad" aria-pressed="false" data-alt="自分の番号を3桁入力する店頭iPadのテンキー" data-note="LINEで受け取った3桁の番号を入力します。">番号入力</button>
 <button type="button" data-view="arrival" aria-pressed="false" data-alt="9時、佐藤さんの名前と出勤するボタン" data-note="自分の名前を確認して「出勤する」をタップ。">出勤</button>
-<button type="button" data-view="working" aria-pressed="true" data-alt="勤務中のタイムカード。12時、休憩に入るボタンと退勤するボタン" data-note="12時。「休憩に入る」を押すと休憩が始まります。">休憩開始</button>
+<button type="button" data-view="working" aria-pressed="false" data-alt="勤務中のタイムカード。12時、休憩に入るボタンと退勤するボタン" data-note="12時。「休憩に入る」を押すと休憩が始まります。">休憩開始</button>
 <button type="button" data-view="break" aria-pressed="false" data-alt="13時、休憩中の画面に休憩を終えるボタン" data-note="13時。仕事に戻るときは「休憩を終える」をタップ。">休憩終了</button>
 <button type="button" data-view="finished" aria-pressed="false" data-alt="退勤しましたと18時の完了時刻が表示されたタイムカード" data-note="18時。退勤時刻が表示されたら打刻完了です。">退勤</button>
 </div>
-<figcaption><p data-note-output aria-live="polite">12時。「休憩に入る」を押すと休憩が始まります。</p>
-<span>店頭iPadの試用版</span><a class="open-text" href="assets/roumu/views/working.webp" data-open><svg class="ic" aria-hidden="true"><use href="#large"></use></svg>拡大する</a></figcaption>
+<figcaption><p data-note-output aria-live="polite">お店のiPadで、朝9時に出勤の打刻。</p>
+<span>店頭iPadの試用版</span><a class="open-text" href="assets/roumu/views/clock-in.webp" data-open><svg class="ic" aria-hidden="true"><use href="#large"></use></svg>拡大する</a></figcaption>
 </figure>
 </div>
 </section>
