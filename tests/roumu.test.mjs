@@ -62,3 +62,34 @@ test('Each timecard, roster, employee and attendance example has a real image an
   assert.equal(bytes.readUInt32LE(4)+8,bytes.length,v);
  }
 });
+
+test('AI労務くん has one responsive banner, a text summary, linked prices and an identifiable provider',()=>{
+ const service=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+ const url='https://bantex.jp/roumu-ai.html';
+ assert.equal(service.name,'AI労務くん');
+ assert.equal(service.alternateName,'労務AI');
+ assert.equal(service.url,url);
+ assert.equal(service.mainEntityOfPage,url);
+ assert.equal(service.provider.name,'株式会社バンテックス');
+ assert.equal(service.description,html.match(/<meta name="description" content="([^"]+)"/)[1]);
+ assert.equal(service.image,html.match(/property="og:image" content="([^"]+)"/)[1]);
+ assert.equal(html.match(/<h1\b/g).length,1);
+ assert.match(html,/<h1[^>]*>AI労務くんでできること<\/h1>/);
+ assert.match(html,/シフト案を作成。店長が調整・公開/);
+ assert.equal(html.match(/fetchpriority="high"/g).length,1);
+ assert.ok(html.indexOf('class="service-art"')<html.indexOf('id="timecard"'));
+ const files=[...new Set(html.match(/assets\/roumu\/shift-[\w.-]+\.(?:webp|jpg)/g))];
+ assert.equal(files.length,7);
+ for(const f of files)assert.ok(readFileSync(new URL('../'+f,import.meta.url)).length>30000);
+ const fees=html.match(/<details id="fees">.*?<\/details>/)[0];
+ for(const offer of service.offers){
+  assert.equal(offer.url,url+'#price');
+  assert.equal(offer.priceSpecification.referenceQuantity.unitCode,'MON');
+  assert.ok(fees.includes(offer.price.toLocaleString('ja-JP')+'円'));
+ }
+ assert.ok(fees.includes('100,000円') && fees.includes('税別'));
+ assert.ok(read('llms.txt').includes(']('+url+'#faq)'));
+ assert.ok(read('seo/services/index.html').includes(service.description));
+ assert.ok(home.includes('AI労務くん'));
+ assert.doesNotMatch(html,/noindex|nosnippet/i);
+});
