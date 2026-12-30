@@ -1,3 +1,36 @@
+.service-intro{background:#fbfbf3}
+.service-art{max-width:1320px;margin:auto}
+.intro-band{color:white;background:var(--ink)}
+.intro-row,.intro-actions{display:flex;align-items:center}
+.intro-row{padding-block:23px;justify-content:space-between;gap:42px}
+.intro-row h1{font-size:25px}
+.intro-row p{color:#e6f9f1;margin-top:5px;line-height:1.75;max-width:42em;text-wrap:pretty}
+.intro-actions{gap:12px;flex:none}
+.intro-actions .btn{padding-inline:23px;font-size:16px;min-height:52px}
+@media(max-height:825px) and (min-width:1150px){
+  .service-art{max-width:1130px}
+  .intro-row{padding-block:16px}
+}
+@media(max-width:1040px){
+  .intro-row{gap:22px}
+  .intro-row h1{font-size:22px}
+  .intro-row p{font-size:15px}
+  .intro-actions .btn{padding-inline:16px;font-size:15px;min-height:46px}
+}
+@media(max-width:890px){
+  .intro-row{flex-direction:column;gap:16px;padding-block:20px 24px;max-width:590px}
+  .intro-row h1{text-align:center}
+  .intro-actions{width:100%;max-width:380px;gap:10px}
+  .intro-actions .btn{flex:1;padding-inline:0}
+}
+@media(max-width:640px){
+  .service-art{max-width:480px}
+  .intro-row{padding-block:15px 22px}
+  .intro-actions{order:-1}
+  .intro-row p{line-break:strict;text-wrap:balance}
+  .intro-row h1{font-size:20px}
+  .intro-row p,.intro-actions .btn{font-size:14px}
+}
 /* Sample screens use the same type, dark green and yellow as the LINE story. */
 .clock-cover{background:#faf9f4}
 .clock-inner {
@@ -9,8 +42,8 @@
 .service-name,.cover-rate,.cover-actions,.view-links,.open-text,.chooser,.workday {display:flex;align-items:center}
 .service-name{gap:9px;font-size:17px;font-weight:800;color:var(--green)}
 .service-name svg{width:26px;height:26px}
-.clock-copy h1{font-size:50px;line-height:1.34;margin:18px 0 25px}
-.clock-copy h1>span{display:block;white-space:nowrap}
+.clock-copy h2{letter-spacing:0;font-size:50px;line-height:1.34;margin:18px 0 25px}
+.clock-copy h2>span{display:block;white-space:nowrap}
 .clock-copy em{color:var(--green);background:linear-gradient(transparent 75%,var(--lime) 75% 93%,transparent 93%)}
 .clock-intro{font-size:17px;font-weight:580;max-width:28em;color:var(--text);line-height:1.88;text-wrap:balance}
 .clock-intro+.clock-intro{margin-top:7px}
@@ -97,7 +130,7 @@ nav.view-links{margin:auto;justify-content:center;gap:0;padding:22px 2%;color:wh
 .viewer.portrait{max-width:610px}
 .viewer.portrait .view-scroll.enlarged img{width:590px}
 @media (max-width:1230px){
-  .clock-copy h1{font-size:43px}
+  .clock-copy h2{font-size:43px}
   .cover-actions .btn{padding-inline:22px;font-size:16px;min-height:53px}
   .clock-inner{padding-block:42px 30px;grid-template-columns:47% 49%;column-gap:4%}
   .clock-intro{font-size:16px}
@@ -106,7 +139,7 @@ nav.view-links{margin:auto;justify-content:center;gap:0;padding:22px 2%;color:wh
   .story-banner .actions .btn{min-width:160px;padding-inline:19px}
 }
 @media (max-width:1040px){
-  .clock-copy h1{font-size:36px;margin:12px 0 18px}
+  .clock-copy h2{font-size:36px;margin:12px 0 18px}
   .clock-intro{font-size:15px}
   .clock-inner{grid-template-columns:46% 51%;column-gap:3%}
   .cover-actions{gap:16px;font-size:14px}
@@ -126,7 +159,7 @@ nav.view-links{margin:auto;justify-content:center;gap:0;padding:22px 2%;color:wh
   .clock-inner{display:flex;flex-direction:column;width:min(92%,640px);gap:0}
   .clock-copy,.clock-details{align-self:center;text-align:center}
   .clock-details{order:1;padding:18px 0 0}
-  .clock-copy h1{font-size:48px}
+  .clock-copy h2{font-size:48px}
   .service-name,.cover-rate,.cover-actions{justify-content:center}
   .clock-intro{max-width:33em;font-size:16px;text-align:left;margin:auto}
   .cover-rate{margin:20px auto}
@@ -147,7 +180,7 @@ nav.view-links{margin:auto;justify-content:center;gap:0;padding:22px 2%;color:wh
   .head nav{gap:13px;font-size:13px}
   .head nav a:nth-child(2){display:none}
   .clock-inner{padding:24px 0 32px}
-  .clock-copy h1{font-size:37px}
+  .clock-copy h2{font-size:37px}
   .clock-intro{font-size:15px;line-height:1.75}
   .clock-intro+.clock-intro{margin-top:5px}
   .clock-copy .service-name{font-size:14px}
@@ -199,7 +232,7 @@ nav.view-links{margin:auto;justify-content:center;gap:0;padding:22px 2%;color:wh
   .viewer .tools button{font-size:13px;padding:0 12px}
 }
 @media (max-width:430px){
-  .clock-copy h1{font-size:33px}
+  .clock-copy h2{font-size:33px}
   .clock-intro{font-size:14px}
   .clock-copy{width:98%}
   .cover-actions{gap:15px}
@@ -209,7 +242,7 @@ nav.view-links{margin:auto;justify-content:center;gap:0;padding:22px 2%;color:wh
   .view-links a{padding-inline:10px;font-size:13px}
 }
 @media (max-width:375px){
-  .clock-copy h1{font-size:28px}
+  .clock-copy h2{font-size:28px}
   .cover-actions{font-size:13px}
   .cover-actions .btn{font-size:14px;padding-inline:13px}
   .view-links a{padding-inline:8px;font-size:12px}
@@ -222,4 +255,58 @@ nav.view-links{margin:auto;justify-content:center;gap:0;padding:22px 2%;color:wh
   .story-banner .actions{gap:6px}
   .story-banner .actions .btn{font-size:13px;padding-inline:5px}
 }
-@media(prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.service-art{position:relative;overflow:hidden}
+.pan-help{display:none}
+@media(max-width:700px){
+  .punches{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+  .punches button,.staff-list button,.view-switch button,.record-switch button,.open-text,.viewer .tools button{min-height:44px}
+  .punches button,.punch figcaption p,.viewer .tools button{font-size:14px}
+  .intro-row p,.clock-intro,.view-caption p,.staff-words>p,.ledger-copy>p,details p{font-size:15px;line-height:1.8}
+  .viewer .tools b{font-size:14px}
+  .viewer:has(.enlarged) .pan-help{display:block;text-align:center;background:var(--fog);font-size:13px;padding:0 5px 6px}
+  .view-scroll.enlarged{max-height:calc(94dvh - 94px)}
+  .viewer .view-scroll.enlarged img{width:840px}
+  .viewer.table-view .view-scroll.enlarged img{width:1120px}
+  .viewer.portrait .view-scroll.enlarged img{width:580px}
+}
+@media(max-width:640px){
+  .service-art{--check-x:41.8%;--check-y:65.6%;--heart-x:58.3%;--heart-y:66%;--ring:8.5%}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes rise-in{from{opacity:.4;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes pop-ring{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.72)}
+    24%{opacity:.96}
+    100%{opacity:0;transform:translate(-50%,-50%) scale(1.7)}
+  }
+  @keyframes gleam{from{transform:translateX(-110%)}to{transform:translateX(520%)}}
+  @keyframes step-in{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
+  @keyframes underline-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .service-art::before,.service-art::after{
+    content:"";pointer-events:none;position:absolute;width:var(--ring,5.5%);aspect-ratio:1;
+    border-radius:50%;border:3px solid #72ffd1;opacity:0;box-shadow:0 0 8px #ffffffdb;
+    top:var(--check-y,58.2%);left:var(--check-x,66.5%);
+    animation:pop-ring .85s ease-out .4s 2
+  }
+  .service-art::after{left:var(--heart-x,77.5%);top:var(--heart-y,58.2%);border-color:#ffaaa2;animation-delay:.78s}
+  .art-glint{pointer-events:none;position:absolute;inset:0;overflow:hidden;clip-path:polygon(4% 75.6%,44.1% 75.6%,40.7% 92.1%,.7% 92.1%)}
+  .art-glint::after{content:"";position:absolute;inset:0 auto 0 0;width:20%;background:linear-gradient(105deg,transparent 32%,#ffffff70 49%,transparent 65%);animation:gleam 1.65s ease-in-out 1.1s both}
+  .intro-row>div{animation:rise-in .53s ease-out both}
+  .intro-row .intro-actions{animation-delay:.12s}
+  .in-view{animation:rise-in .55s cubic-bezier(.21,.75,.25,1) both}
+  .workday.in-view::before{transform-origin:left;animation:underline-in .8s ease-out}
+  .workday.in-view div,.prices.in-view [data-tier]{animation:step-in .38s ease-out both}
+  .workday.in-view div:nth-child(2),.prices.in-view [data-tier="1"]{animation-delay:.13s}
+  .workday.in-view div:nth-child(3),.prices.in-view [data-tier="2"]{animation-delay:.26s}
+  .shot img.changing,[data-note-output].changing,details[open] p{animation:step-in .26s ease-out}
+  .viewer[open]{animation:step-in .18s ease-out}
+  .chooser button,.btn{transition:transform .16s ease,background-color .16s ease,color .16s ease}
+  .chooser button:active,.btn:active{transform:scale(.97)}
+}
+@media(max-width:640px){
+  .art-glint{clip-path:polygon(4% 87.4%,99.8% 87.4%,96.1% 98.8%,0 98.8%)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  a,button{transition:none}
+}
