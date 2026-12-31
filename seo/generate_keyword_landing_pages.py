@@ -437,9 +437,9 @@ PAGES = [
 
 ORG_ID = "https://bantex.jp/#organization"
 OG_IMAGE = "https://bantex.jp/assets/generated/bantex-hero-command-desktop.jpg"
-# このプログラムの外で作っているサービスのページ。一覧と各ページの横の案内に出す
+# このプログラムの外で作っているサービスのページ。一覧と各ページの横の案内に出す（card は一覧の見出し。なければ nav を使う）
 OUTSIDE_PAGES = [
-    {"h1": "LINEで欠勤連絡・代役探し・勤怠管理", "nav": "LINEで欠勤連絡・代役探し（労務AI）", "label": "労務AI", "url": "https://bantex.jp/roumu-ai.html", "description": "株式会社バンテックスの労務AI。LINEでの休みの相談、代役の募集、打刻の確認と月報の例を紹介します。"},
+    {"h1": "AI労務くん｜AIシフト作成・勤怠管理・LINEで代役探し｜BANTEX", "nav": "LINEで欠勤連絡・代役探し（労務AI）", "card": "AI労務くん｜シフト作成・勤怠管理", "label": "労務AI", "url": "https://bantex.jp/roumu-ai.html", "description": "AI労務くんは株式会社バンテックスの店舗向けシフト・勤怠管理サービスです。AIがシフト案を作成し、LINEでの欠勤連絡・代役探し、タイムカードの打刻確認、勤怠集計まで支援。初期設定費100,000円、20人まで月額19,800円（いずれも税別）。"},
     {"h1": "LINEで使える5つの業務アプリと料金", "nav": "LINEで使える5つのサービスと料金", "label": "LINE × AI", "url": "https://bantex.jp/line.html", "description": "Instagram投稿、領収書のExcel化、仕入れ予測、グループ議事録、労務AI。LINEで使える5つのサービスの画面例と料金です。"},
 ]
 
@@ -1019,7 +1019,7 @@ def render_index(all_pages: list[dict]) -> str:
     url = "https://bantex.jp/seo/services/"
     cards = "\n".join(
         f"""      <a class=\"summary-card service-card\" href=\"{page.get('url') or absolute_url(page['slug'])}\">
-        <h2>{esc(page.get('nav', page['h1']))}</h2>
+        <h2>{esc(page.get('card') or page.get('nav', page['h1']))}</h2>
         <p>{esc(CARD_NOTES[page.get('slug') or page['url'].rsplit('/', 1)[1]])}</p>
       </a>"""
         for page in all_pages + OUTSIDE_PAGES
